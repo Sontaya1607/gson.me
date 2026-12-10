@@ -10,7 +10,7 @@
       },
       "devDependencies": {
         "@iconify-json/carbon": "^1.2.30",
-        "@iconify-json/catppuccin": "^1.2.17",
+        "@iconify-json/devicon": "^1.2.90",
         "@oxlint/plugins": "1.97.0",
         "oxfmt": "^0.82.0",
         "oxlint": "^1.97.0",
@@ -102,7 +102,7 @@
 
     "@iconify-json/carbon": ["@iconify-json/carbon@1.2.30", "", { "dependencies": { "@iconify/types": "*" } }, "sha512-54GoLfi17qzhbdwOAbYvzpRBz2QNYAekghLyEHv1GpQN/Jmd3c/la8T71109n8lfmyWknPcLi/+OTAIT1VL0IA=="],
 
-    "@iconify-json/catppuccin": ["@iconify-json/catppuccin@1.2.17", "", { "dependencies": { "@iconify/types": "*" } }, "sha512-l1pFOADEUlw+j7V+yfFzBowdE4deeMuI4amqfKaN+7uTI9B0Ho24C86DitQk5zb62NkEM9poOyfuG7WS2bw6jg=="],
+    "@iconify-json/devicon": ["@iconify-json/devicon@1.2.90", "", { "dependencies": { "@iconify/types": "*" } }, "sha512-6pf9q89wG0K+0N2/5MaoJKZEylF5856U1TZ9lKxiuQQKcrFGWCDqrJJsH9n0Pwh4WDGov5MBdpkxHdI0WRqShw=="],
 
     "@iconify/tools": ["@iconify/tools@5.0.14", "", { "dependencies": { "@cyberalien/svg-utils": "^1.2.19", "@iconify/types": "^2.0.0", "@iconify/utils": "^3.1.4", "fflate": "^0.8.3", "modern-tar": "^0.8.4", "pathe": "^2.0.3", "svgo": "^4.1.0" } }, "sha512-wJ4ZE3/HZh2iBqLwG+8FOMHe7CMJAJqwSXZSpPwMdj1gZM3Z4t2hbQMVw4Vm45oQ985qn0g89PUIcDEdKTheBA=="],
 

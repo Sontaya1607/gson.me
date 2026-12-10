@@ -17,27 +17,27 @@ if (!aboutEntry) {
 const { skills } = aboutEntry.data;
 
 const iconNames = new Map<string, string>([
-	['TypeScript', 'catppuccin:typescript'],
-	['JavaScript', 'catppuccin:javascript'],
-	['Golang', 'catppuccin:go'],
-	['Dart', 'catppuccin:dart'],
-	['SQL', 'catppuccin:database'],
-	['React.js', 'catppuccin:javascript-react'],
-	['Next.js', 'catppuccin:next'],
-	['Vue.js', 'catppuccin:vue'],
-	['Nuxt.js', 'catppuccin:nuxt'],
-	['Flutter', 'catppuccin:flutter'],
-	['Tailwind CSS', 'catppuccin:tailwind'],
-	['Node.js', 'catppuccin:npm'],
-	['NestJS', 'catppuccin:nest'],
-	['PostgreSQL', 'catppuccin:database'],
-	['Docker', 'catppuccin:docker'],
-	['Git', 'catppuccin:git'],
-	['GitLab CI/CD', 'catppuccin:gitlab'],
-	['GCP', 'catppuccin:gcp'],
-	['Cypress', 'catppuccin:cypress'],
-	['Playwright', 'catppuccin:playwright'],
-	['Jest', 'catppuccin:jest'],
+	['TypeScript', 'devicon:typescript'],
+	['JavaScript', 'devicon:javascript'],
+	['Golang', 'devicon:go'],
+	['Dart', 'devicon:dart'],
+	['SQL', 'devicon:azuresqldatabase'],
+	['React.js', 'devicon:react'],
+	['Next.js', 'devicon:nextjs'],
+	['Vue.js', 'devicon:vuejs'],
+	['Nuxt.js', 'devicon:nuxtjs'],
+	['Flutter', 'devicon:flutter'],
+	['Tailwind CSS', 'devicon:tailwindcss'],
+	['Node.js', 'devicon:nodejs'],
+	['NestJS', 'devicon:nestjs'],
+	['PostgreSQL', 'devicon:postgresql'],
+	['Docker', 'devicon:docker'],
+	['Git', 'devicon:git'],
+	['GitLab CI/CD', 'devicon:gitlab'],
+	['GCP', 'devicon:googlecloud'],
+	['Cypress', 'devicon:cypressio'],
+	['Playwright', 'devicon:playwright'],
+	['Jest', 'carbon:chemistry'],
 ]);
 ---
 
@@ -87,14 +87,18 @@ const iconNames = new Map<string, string>([
 		margin: 0;
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.45rem 1.1rem;
+		gap: 0.45rem;
 	}
 
 	.stack-item {
 		display: inline-flex;
 		align-items: center;
-		gap: 0.42rem;
-		font-size: 0.94rem;
+		gap: 0.38rem;
+		padding: 0.18rem 0.52rem;
+		border-radius: 6px;
+		background-color: var(--surface-secondary);
+		font-size: 0.875rem;
+		line-height: 1.45;
 		color: var(--fg-deep);
 	}
 

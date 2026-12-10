@@ -1,12 +1,16 @@
 ---
 import { getCollection, render } from 'astro:content';
-import { resolveLocale } from '../i18n/ui';
+import { getLangFromUrl, type Locale } from '../i18n/utils';
 
-const locale = resolveLocale(Astro.currentLocale);
+interface Props {
+	lang?: Locale;
+}
 
-const workEntries = (
-	await getCollection('work', ({ id }) => id.startsWith(`${locale}/`))
-).sort((a, b) => a.data.order - b.data.order);
+const lang = Astro.props.lang ?? getLangFromUrl(Astro.url);
+
+const workEntries = (await getCollection('work', ({ id }) => id.startsWith(`${lang}/`))).sort(
+	(a, b) => a.data.order - b.data.order,
+);
 
 const renderedWork = await Promise.all(
 	workEntries.map(async (entry) => ({

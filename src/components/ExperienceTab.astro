@@ -1,19 +1,23 @@
 ---
 import { getCollection, getEntry, render } from 'astro:content';
-import { resolveLocale, ui } from '../i18n/ui';
+import { getLangFromUrl, type Locale, useTranslations } from '../i18n/utils';
 
-const locale = resolveLocale(Astro.currentLocale);
-const t = ui[locale];
-const profileEntry = await getEntry('profile', locale);
-
-if (!profileEntry) {
-	throw new Error(`Missing src/content/profile/${locale}.md`);
+interface Props {
+	lang?: Locale;
 }
 
-const { education } = profileEntry.data;
+const lang = Astro.props.lang ?? getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const aboutEntry = await getEntry('about', lang);
+
+if (!aboutEntry) {
+	throw new Error(`Missing src/content/about/${lang}/index.md`);
+}
+
+const { education } = aboutEntry.data;
 
 const experienceEntries = (
-	await getCollection('experience', ({ id }) => id.startsWith(`${locale}/`))
+	await getCollection('experience', ({ id }) => id.startsWith(`${lang}/`))
 ).sort((a, b) => a.data.order - b.data.order);
 
 const renderedExperience = await Promise.all(

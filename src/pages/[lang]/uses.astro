@@ -1,0 +1,19 @@
+---
+import { getEntry } from 'astro:content';
+import UsesTab from '../../components/UsesTab.astro';
+import { getLangFromUrl, locales } from '../../i18n/utils';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export function getStaticPaths() {
+	return locales.map((lang) => ({ params: { lang } }));
+}
+
+const lang = getLangFromUrl(Astro.url);
+const usesEntry = await getEntry('uses', lang);
+const title = usesEntry ? `${usesEntry.data.title} — GSON` : 'Uses — GSON';
+const description = usesEntry?.data.description;
+---
+
+<BaseLayout lang={lang} title={title} description={description}>
+	<UsesTab lang={lang} />
+</BaseLayout>

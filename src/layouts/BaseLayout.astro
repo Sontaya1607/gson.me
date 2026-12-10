@@ -1,24 +1,26 @@
 ---
 import { Font } from 'astro:assets';
 import { getEntry } from 'astro:content';
-import { getRelativeLocaleUrl } from 'astro:i18n';
 import '../styles/global.css';
-import { resolveLocale, ui } from '../i18n/ui';
+import { getLangFromUrl, getLocalizedPath, type Locale, useTranslations } from '../i18n/utils';
+import Footer from '../components/Footer.astro';
+import Navbar from '../components/Navbar.astro';
 
 interface Props {
+	lang?: Locale;
 	title?: string;
 	description?: string;
 }
 
-const locale = resolveLocale(Astro.currentLocale);
-const t = ui[locale];
-const profileEntry = await getEntry('profile', locale);
+const lang = Astro.props.lang ?? getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const aboutEntry = await getEntry('about', lang);
 
-if (!profileEntry) {
-	throw new Error(`Missing src/content/profile/${locale}.md`);
+if (!aboutEntry) {
+	throw new Error(`Missing src/content/about/${lang}/index.md`);
 }
 
-const profile = profileEntry.data;
+const profile = aboutEntry.data;
 
 const {
 	title = `${profile.name} (${profile.handle}) — ${profile.role}`,
@@ -27,12 +29,12 @@ const {
 
 const siteBase = Astro.site ?? new URL(`https://${profile.domain}`);
 const canonicalURL = new URL(Astro.url.pathname, siteBase).toString();
-const enURL = new URL(getRelativeLocaleUrl('en'), siteBase).toString();
-const thURL = new URL(getRelativeLocaleUrl('th'), siteBase).toString();
+const enURL = new URL(getLocalizedPath(Astro.url.pathname, 'en'), siteBase).toString();
+const thURL = new URL(getLocalizedPath(Astro.url.pathname, 'th'), siteBase).toString();
 ---
 
 <!doctype html>
-<html lang={locale} id="top">
+<html lang={lang} id="top">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -79,6 +81,10 @@ const thURL = new URL(getRelativeLocaleUrl('th'), siteBase).toString();
 	</head>
 	<body>
 		<a href="#main-content" class="skip-link">{t.skip}</a>
-		<slot />
+		<Navbar lang={lang} />
+		<main id="main-content" class="prose-wrap">
+			<slot />
+		</main>
+		<Footer lang={lang} />
 	</body>
 </html>

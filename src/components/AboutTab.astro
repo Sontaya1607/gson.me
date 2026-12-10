@@ -1,16 +1,20 @@
 ---
 import { getEntry } from 'astro:content';
-import { resolveLocale, ui } from '../i18n/ui';
+import { getLangFromUrl, type Locale, useTranslations } from '../i18n/utils';
 
-const locale = resolveLocale(Astro.currentLocale);
-const t = ui[locale];
-const profileEntry = await getEntry('profile', locale);
-
-if (!profileEntry) {
-	throw new Error(`Missing src/content/profile/${locale}.md`);
+interface Props {
+	lang?: Locale;
 }
 
-const profile = profileEntry.data;
+const lang = Astro.props.lang ?? getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const aboutEntry = await getEntry('about', lang);
+
+if (!aboutEntry) {
+	throw new Error(`Missing src/content/about/${lang}/index.md`);
+}
+
+const profile = aboutEntry.data;
 ---
 
 <p class="find-me">
@@ -30,6 +34,7 @@ const profile = profileEntry.data;
 	{t.contact.phoneJoin}{' '}
 	<a href={profile.phoneHref} class="prose-link">{profile.phone}</a>.
 </p>
+<span class="sr-only" aria-live="polite" id="copy-status"></span>
 
 <style>
 	.find-me {
@@ -50,3 +55,33 @@ const profile = profileEntry.data;
 		color: var(--accent-fg);
 	}
 </style>
+
+<script>
+	const copyButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-copy-email]'));
+	const copyStatus = document.getElementById('copy-status');
+
+	for (const btn of copyButtons) {
+		btn.addEventListener('click', async () => {
+			const email = btn.dataset.copyEmail;
+
+			if (!email || !navigator.clipboard) return;
+
+			try {
+				await navigator.clipboard.writeText(email);
+				const original = btn.dataset.copyLabel ?? '(copy)';
+				const copied = btn.dataset.copiedLabel ?? '(copied)';
+				btn.textContent = copied;
+
+				if (copyStatus) copyStatus.textContent = email;
+
+				window.setTimeout(() => {
+					btn.textContent = original;
+
+					if (copyStatus) copyStatus.textContent = '';
+				}, 1800);
+			} catch (_) {
+				// Ignore clipboard errors.
+			}
+		});
+	}
+</script>

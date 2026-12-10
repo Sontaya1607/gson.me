@@ -1,0 +1,33 @@
+---
+import { getLangFromUrl, getLocalizedPath, type Locale } from '../i18n/utils';
+
+interface Props {
+	lang?: Locale;
+}
+
+const lang = Astro.props.lang ?? getLangFromUrl(Astro.url);
+const nextLang: Locale = lang === 'en' ? 'th' : 'en';
+const targetHref = getLocalizedPath(Astro.url.pathname, nextLang);
+const label = nextLang === 'th' ? 'เปลี่ยนเป็นภาษาไทย' : 'Switch to English';
+---
+
+<a href={targetHref} class="lang-switch" aria-label={label} title={label}>
+	{nextLang.toUpperCase()}
+</a>
+
+<style>
+	.lang-switch {
+		font-family: var(--font-mono);
+		font-size: 0.78rem;
+		color: var(--fg);
+		opacity: 0.65;
+		transition:
+			opacity 0.2s ease,
+			color 0.2s ease;
+	}
+
+	.lang-switch:hover {
+		opacity: 1;
+		color: var(--accent-fg);
+	}
+</style>

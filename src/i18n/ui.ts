@@ -1,8 +1,8 @@
-export type Locale = 'en' | 'th';
+export const locales = ['en', 'th'] as const;
 
-export function resolveLocale(currentLocale: string | undefined): Locale {
-	return currentLocale === 'th' ? 'th' : 'en';
-}
+export type Locale = (typeof locales)[number];
+
+export const defaultLocale: Locale = 'en';
 
 export const ui = {
 	en: {

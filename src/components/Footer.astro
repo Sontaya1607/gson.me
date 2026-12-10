@@ -1,15 +1,19 @@
 ---
 import { getEntry } from 'astro:content';
-import { resolveLocale } from '../i18n/ui';
+import { getLangFromUrl, type Locale } from '../i18n/utils';
 
-const locale = resolveLocale(Astro.currentLocale);
-const profileEntry = await getEntry('profile', locale);
-
-if (!profileEntry) {
-	throw new Error(`Missing src/content/profile/${locale}.md`);
+interface Props {
+	lang?: Locale;
 }
 
-const profile = profileEntry.data;
+const lang = Astro.props.lang ?? getLangFromUrl(Astro.url);
+const aboutEntry = await getEntry('about', lang);
+
+if (!aboutEntry) {
+	throw new Error(`Missing src/content/about/${lang}/index.md`);
+}
+
+const profile = aboutEntry.data;
 ---
 
 <footer class="site-footer prose-wrap">

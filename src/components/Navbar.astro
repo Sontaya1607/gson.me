@@ -1,57 +1,41 @@
 ---
 import { getEntry } from 'astro:content';
-import { getRelativeLocaleUrl } from 'astro:i18n';
-import { resolveLocale, ui } from '../i18n/ui';
+import { getLangFromUrl, type Locale, useTranslations } from '../i18n/utils';
+import LanguageSwitcher from './LanguageSwitcher.astro';
 
-const locale = resolveLocale(Astro.currentLocale);
-const t = ui[locale];
-const profileEntry = await getEntry('profile', locale);
-
-if (!profileEntry) {
-	throw new Error(`Missing src/content/profile/${locale}.md`);
+interface Props {
+	lang?: Locale;
 }
 
-const profile = profileEntry.data;
-const nextLocale = locale === 'en' ? 'th' : 'en';
-const switchLocaleUrl = getRelativeLocaleUrl(nextLocale);
+const lang = Astro.props.lang ?? getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const aboutEntry = await getEntry('about', lang);
 
-const tabs = [
-	{ id: 'about', label: t.nav.about },
-	{ id: 'uses', label: t.nav.uses },
-] as const;
+if (!aboutEntry) {
+	throw new Error(`Missing src/content/about/${lang}/index.md`);
+}
+
+const profile = aboutEntry.data;
+const pathname = Astro.url.pathname.replace(/\/$/, '') || `/${lang}`;
+const isUses = pathname === `/${lang}/uses`;
+const isAbout = !isUses;
 ---
 
 <header class="site-nav">
-	<a href="#top" class="site-nav__brand" data-tab-btn="about">
+	<a href={`/${lang}/`} class="site-nav__brand">
 		<span class="brand-dot" aria-hidden="true"></span>
 		<span>{profile.handle}</span>
 	</a>
 
-	<nav class="site-nav__right" role="tablist" aria-label="Main navigation">
-		{
-			tabs.map((tab, idx) => (
-				<button
-					type="button"
-					role="tab"
-					id={`tab-${tab.id}`}
-					aria-controls={`panel-${tab.id}`}
-					aria-selected={idx === 0 ? 'true' : 'false'}
-					class={`nav-link ${idx === 0 ? 'is-active' : ''}`}
-					data-tab-btn={tab.id}
-				>
-					{tab.label}
-				</button>
-			))
-		}
-
-		<a
-			href={switchLocaleUrl}
-			class="nav-lang"
-			aria-label={nextLocale === 'th' ? 'เปลี่ยนเป็นภาษาไทย' : 'Switch to English'}
-			title={nextLocale === 'th' ? 'เปลี่ยนเป็นภาษาไทย' : 'Switch to English'}
-		>
-			{nextLocale.toUpperCase()}
+	<nav class="site-nav__right" aria-label="Main navigation">
+		<a href={`/${lang}/`} class={`nav-link ${isAbout ? 'is-active' : ''}`}>
+			{t.nav.about}
 		</a>
+		<a href={`/${lang}/uses`} class={`nav-link ${isUses ? 'is-active' : ''}`}>
+			{t.nav.uses}
+		</a>
+
+		<LanguageSwitcher lang={lang} />
 
 		<a
 			href={profile.github}
@@ -153,13 +137,10 @@ const tabs = [
 	}
 
 	.nav-link {
-		border: 0;
-		background: transparent;
 		padding: 0 0 2px;
 		font-size: 0.925rem;
 		color: var(--fg);
 		opacity: 0.65;
-		cursor: pointer;
 		border-bottom: 1.5px solid transparent;
 		transition:
 			opacity 0.2s ease,
@@ -176,21 +157,6 @@ const tabs = [
 		opacity: 1;
 		color: var(--fg-deeper);
 		border-bottom-color: var(--accent);
-	}
-
-	.nav-lang {
-		font-family: var(--font-mono);
-		font-size: 0.78rem;
-		color: var(--fg);
-		opacity: 0.65;
-		transition:
-			opacity 0.2s ease,
-			color 0.2s ease;
-	}
-
-	.nav-lang:hover {
-		opacity: 1;
-		color: var(--accent-fg);
 	}
 
 	.nav-icon {

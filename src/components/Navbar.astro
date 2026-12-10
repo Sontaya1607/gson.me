@@ -25,7 +25,8 @@ const isAbout = !isUses;
 <header class="site-nav-wrap">
 	<div class="site-nav">
 		<a href={`/${lang}/`} class="site-nav__brand">
-			<img src="/logo.jpg" alt="" width="28" height="28" class="brand-logo" />
+			<img src="/logo-light.jpg" alt="" width="28" height="28" class="brand-logo brand-logo--light" />
+			<img src="/logo-dark.jpg" alt="" width="28" height="28" class="brand-logo brand-logo--dark" />
 			<span>{profile.handle}</span>
 		</a>
 
@@ -98,6 +99,20 @@ const isAbout = !isUses;
 		height: 28px;
 		border-radius: 9999px;
 		object-fit: cover;
+		display: block;
+	}
+
+	.brand-logo--dark {
+		display: none;
+	}
+
+	:global(.dark) .brand-logo--light,
+	:global([data-theme='dark']) .brand-logo--light {
+		display: none;
+	}
+
+	:global(.dark) .brand-logo--dark,
+	:global([data-theme='dark']) .brand-logo--dark {
 		display: block;
 	}
 
@@ -191,6 +206,12 @@ const isAbout = !isUses;
 
 		if (metaThemeColor) {
 			metaThemeColor.setAttribute('content', next === 'dark' ? '#1d2029' : '#fff8f4');
+		}
+
+		const favicon = document.getElementById('favicon');
+
+		if (favicon) {
+			favicon.setAttribute('href', next === 'dark' ? '/logo-dark.jpg' : '/logo-light.jpg');
 		}
 
 		try {

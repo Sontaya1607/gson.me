@@ -1,17 +1,23 @@
 ---
 import { getEntry } from 'astro:content';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { resolveLocale, ui } from '../i18n/ui';
 
-const profileEntry = await getEntry('profile', 'profile');
+const locale = resolveLocale(Astro.currentLocale);
+const t = ui[locale];
+const profileEntry = await getEntry('profile', locale);
 
 if (!profileEntry) {
-	throw new Error('Missing src/content/profile.md');
+	throw new Error(`Missing src/content/profile/${locale}.md`);
 }
 
 const profile = profileEntry.data;
+const nextLocale = locale === 'en' ? 'th' : 'en';
+const switchLocaleUrl = getRelativeLocaleUrl(nextLocale);
 
 const tabs = [
-	{ id: 'about', label: 'About' },
-	{ id: 'uses', label: 'Uses' },
+	{ id: 'about', label: t.nav.about },
+	{ id: 'uses', label: t.nav.uses },
 ] as const;
 ---
 
@@ -37,6 +43,15 @@ const tabs = [
 				</button>
 			))
 		}
+
+		<a
+			href={switchLocaleUrl}
+			class="nav-lang"
+			aria-label={nextLocale === 'th' ? 'เปลี่ยนเป็นภาษาไทย' : 'Switch to English'}
+			title={nextLocale === 'th' ? 'เปลี่ยนเป็นภาษาไทย' : 'Switch to English'}
+		>
+			{nextLocale.toUpperCase()}
+		</a>
 
 		<a
 			href={profile.github}
@@ -134,7 +149,7 @@ const tabs = [
 	.site-nav__right {
 		display: flex;
 		align-items: center;
-		gap: clamp(0.9rem, 2.4vw, 1.4rem);
+		gap: clamp(0.85rem, 2.4vw, 1.35rem);
 	}
 
 	.nav-link {
@@ -161,6 +176,21 @@ const tabs = [
 		opacity: 1;
 		color: var(--fg-deeper);
 		border-bottom-color: var(--accent);
+	}
+
+	.nav-lang {
+		font-family: var(--font-mono);
+		font-size: 0.78rem;
+		color: var(--fg);
+		opacity: 0.65;
+		transition:
+			opacity 0.2s ease,
+			color 0.2s ease;
+	}
+
+	.nav-lang:hover {
+		opacity: 1;
+		color: var(--accent-fg);
 	}
 
 	.nav-icon {

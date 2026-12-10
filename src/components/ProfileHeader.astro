@@ -1,52 +1,44 @@
 ---
-import { getEntry } from 'astro:content';
+import { getEntry, render } from 'astro:content';
+import { resolveLocale } from '../i18n/ui';
 
-const profileEntry = await getEntry('profile', 'profile');
+const locale = resolveLocale(Astro.currentLocale);
+const profileEntry = await getEntry('profile', locale);
 
 if (!profileEntry) {
-	throw new Error('Missing src/content/profile.md');
+	throw new Error(`Missing src/content/profile/${locale}.md`);
 }
 
 const profile = profileEntry.data;
+const { Content } = await render(profileEntry);
 ---
 
 <section class="intro" aria-labelledby="profile-name">
 	<h1 id="profile-name" class="intro__name">{profile.name}</h1>
 
-	<p class="intro__p">
-		Hey, I'm {profile.name} (<strong>{profile.handle}</strong>), a software engineer based in {
-			profile.location
-		}.
-	</p>
-
-	<p class="intro__p">
-		Software Engineer with 6+ years of experience building and shipping production web applications
-		— working primarily with <strong>TypeScript</strong>, <strong>React</strong>,{' '}
-		<strong>Next.js</strong>, <strong>Golang</strong>, and <strong>Node.js</strong>.
-	</p>
-
-	<p class="intro__p">
-		Currently at <strong>Muangthai Broker</strong> building insurance products and white-label
-		systems on <strong>Gettgo</strong>. Previously a Frontend Developer at{' '}
-		<strong>VIVE Digital</strong>.
-	</p>
+	<div class="intro__body">
+		<Content />
+	</div>
 </section>
 
 <style>
 	.intro {
 		padding-top: clamp(1.5rem, 4vw, 3rem);
-		display: flex;
-		flex-direction: column;
-		gap: 1rem;
 	}
 
 	.intro__name {
 		font-size: clamp(1.85rem, 3.5vw, 2.35rem);
 		font-weight: 700;
-		margin-bottom: 0.5rem;
+		margin-bottom: 1.25rem;
 	}
 
-	.intro__p {
+	.intro__body {
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
+	}
+
+	.intro__body :global(p) {
 		color: var(--fg);
 	}
 </style>

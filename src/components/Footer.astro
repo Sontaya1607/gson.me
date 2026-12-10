@@ -1,10 +1,12 @@
 ---
 import { getEntry } from 'astro:content';
+import { resolveLocale } from '../i18n/ui';
 
-const profileEntry = await getEntry('profile', 'profile');
+const locale = resolveLocale(Astro.currentLocale);
+const profileEntry = await getEntry('profile', locale);
 
 if (!profileEntry) {
-	throw new Error('Missing src/content/profile.md');
+	throw new Error(`Missing src/content/profile/${locale}.md`);
 }
 
 const profile = profileEntry.data;

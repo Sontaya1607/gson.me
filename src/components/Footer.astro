@@ -1,0 +1,85 @@
+---
+import { profile } from '../data/portfolio';
+---
+
+<footer class="site-footer">
+	<div class="container site-footer__inner">
+		<div class="site-footer__brand">
+			<span class="site-footer__dot" aria-hidden="true"></span>
+			<span class="site-footer__handle">{profile.handle}</span>
+			<span class="site-footer__sep" aria-hidden="true">·</span>
+			<span class="site-footer__copy">© 2026 {profile.name}</span>
+		</div>
+
+		<div class="site-footer__right">
+			<span class="site-footer__built">Built with Astro</span>
+			<a href="#top" class="site-footer__top">Back to top ↑</a>
+		</div>
+	</div>
+</footer>
+
+<style>
+	.site-footer {
+		border-top: 1px solid var(--border);
+		padding-block: 2rem;
+	}
+
+	.site-footer__inner {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		font-size: 0.875rem;
+		color: var(--text-muted);
+	}
+
+	.site-footer__brand,
+	.site-footer__right {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.65rem;
+	}
+
+	.site-footer__dot {
+		width: 8px;
+		height: 8px;
+		border-radius: 9999px;
+		background-color: var(--accent);
+	}
+
+	.site-footer__handle {
+		font-family: var(--font-display);
+		font-weight: 700;
+		color: var(--text);
+	}
+
+	.site-footer__sep {
+		color: var(--text-subtle);
+	}
+
+	.site-footer__built {
+		font-family: var(--font-mono);
+		font-size: 0.78rem;
+		color: var(--text-subtle);
+	}
+
+	.site-footer__top {
+		font-family: var(--font-mono);
+		font-size: 0.78rem;
+		color: var(--accent-text);
+		padding: 0.35rem 0.7rem;
+		border-radius: var(--radius-full);
+		border: 1px solid var(--border);
+		background-color: var(--bg-card);
+		transition:
+			border-color 0.16s ease,
+			background-color 0.16s ease;
+	}
+
+	.site-footer__top:hover {
+		border-color: var(--accent-border);
+		background-color: var(--bg-card-hover);
+	}
+</style>

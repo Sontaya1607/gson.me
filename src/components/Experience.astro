@@ -1,0 +1,285 @@
+---
+import { education, experiences } from '../data/portfolio';
+---
+
+<section id="experience" class="section" aria-labelledby="experience-heading">
+	<div class="container">
+		<div class="section-head" data-reveal>
+			<span class="section-index">02 // EXPERIENCE &amp; EDUCATION</span>
+			<h2 id="experience-heading" class="section-title">Career Timeline</h2>
+			<p class="section-lead">
+				Over six years of building and maintaining web applications, moving from frontend
+				specialization to full-stack product ownership and production releases.
+			</p>
+		</div>
+
+		<div class="timeline">
+			{
+				experiences.map((exp) => (
+					<article class="timeline-item" data-reveal>
+						<div class="timeline-item__left">
+							<span class={`timeline-node ${exp.current ? 'timeline-node--current' : ''}`} aria-hidden="true" />
+							<div class="timeline-meta">
+								<div class="timeline-meta__top">
+									<span class="timeline-period">{exp.period}</span>
+									{exp.current && <span class="tag tag--accent">Current</span>}
+								</div>
+								<h3 class="timeline-role">{exp.role}</h3>
+								<p class="timeline-company">{exp.company}</p>
+								<p class="timeline-location">{exp.location}</p>
+							</div>
+						</div>
+
+						<div class="timeline-item__right">
+							<ul class="timeline-bullets">
+								{exp.highlights.map((bullet) => (
+									<li>{bullet}</li>
+								))}
+							</ul>
+							<div class="timeline-tags">
+								{exp.tags.map((tag) => (
+									<span class="chip">{tag}</span>
+								))}
+							</div>
+						</div>
+					</article>
+				))
+			}
+		</div>
+
+		<article class="edu-card" aria-label="Education" data-reveal>
+			<div class="edu-card__icon" aria-hidden="true">
+				<svg
+					width="22"
+					height="22"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+				>
+					<path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+					<path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+				</svg>
+			</div>
+
+			<div class="edu-card__body">
+				<div class="edu-card__head">
+					<div>
+						<span class="edu-card__eyebrow">Education</span>
+						<h3 class="edu-card__institution">{education.institution}</h3>
+					</div>
+					<span class="tag tag--accent">GPA {education.gpa}</span>
+				</div>
+				<p class="edu-card__degree">{education.degree}</p>
+				<p class="edu-card__meta">
+					{education.period} · {education.location}
+				</p>
+			</div>
+		</article>
+	</div>
+</section>
+
+<style>
+	.timeline {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		gap: 2rem;
+	}
+
+	.timeline-item {
+		position: relative;
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 1.5rem;
+		padding: clamp(1.35rem, 2.5vw, 1.85rem);
+		border-radius: var(--radius-lg);
+		background-color: var(--bg-card);
+		border: 1px solid var(--border);
+	}
+
+	.timeline-item__left {
+		position: relative;
+		padding-left: 1.6rem;
+	}
+
+	.timeline-item__left::before {
+		content: '';
+		position: absolute;
+		left: 5px;
+		top: 0.9rem;
+		bottom: 0.2rem;
+		width: 1px;
+		background-color: var(--border-strong);
+	}
+
+	.timeline-node {
+		position: absolute;
+		left: 0;
+		top: 0.35rem;
+		width: 11px;
+		height: 11px;
+		border-radius: 9999px;
+		background-color: var(--bg-elevated);
+		border: 2px solid var(--border-strong);
+	}
+
+	.timeline-node--current {
+		background-color: var(--accent);
+		border-color: var(--accent);
+		box-shadow: 0 0 0 4px var(--accent-soft);
+	}
+
+	.timeline-meta {
+		display: flex;
+		flex-direction: column;
+		gap: 0.3rem;
+	}
+
+	.timeline-meta__top {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.55rem;
+		margin-bottom: 0.25rem;
+	}
+
+	.timeline-period {
+		font-family: var(--font-mono);
+		font-size: 0.8rem;
+		color: var(--text-subtle);
+	}
+
+	.timeline-role {
+		font-size: 1.25rem;
+		font-weight: 700;
+	}
+
+	.timeline-company {
+		font-weight: 600;
+		color: var(--text);
+		font-size: 0.96rem;
+	}
+
+	.timeline-location {
+		font-size: 0.875rem;
+		color: var(--text-muted);
+	}
+
+	.timeline-item__right {
+		display: flex;
+		flex-direction: column;
+		gap: 1.15rem;
+	}
+
+	.timeline-bullets {
+		list-style: none;
+		display: flex;
+		flex-direction: column;
+		gap: 0.65rem;
+	}
+
+	.timeline-bullets li {
+		position: relative;
+		padding-left: 1.15rem;
+		color: var(--text-muted);
+		font-size: 0.94rem;
+	}
+
+	.timeline-bullets li::before {
+		content: '';
+		position: absolute;
+		left: 0;
+		top: 0.62em;
+		width: 6px;
+		height: 6px;
+		border-radius: 1.5px;
+		background-color: var(--accent);
+	}
+
+	.timeline-tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.45rem;
+	}
+
+	.edu-card {
+		margin-top: 2rem;
+		display: flex;
+		flex-direction: column;
+		gap: 1.1rem;
+		padding: clamp(1.35rem, 2.5vw, 1.85rem);
+		border-radius: var(--radius-lg);
+		background-color: var(--bg-card);
+		border: 1px solid var(--border);
+	}
+
+	.edu-card__icon {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 2.75rem;
+		height: 2.75rem;
+		border-radius: var(--radius-md);
+		background-color: var(--accent-soft);
+		border: 1px solid var(--accent-border);
+		color: var(--accent-text);
+		flex-shrink: 0;
+	}
+
+	.edu-card__body {
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+		gap: 0.35rem;
+	}
+
+	.edu-card__head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: 0.75rem;
+	}
+
+	.edu-card__eyebrow {
+		display: block;
+		font-family: var(--font-mono);
+		font-size: 0.74rem;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		color: var(--accent-text);
+		margin-bottom: 0.2rem;
+	}
+
+	.edu-card__institution {
+		font-size: 1.2rem;
+		font-weight: 700;
+	}
+
+	.edu-card__degree {
+		color: var(--text);
+		font-weight: 500;
+	}
+
+	.edu-card__meta {
+		font-family: var(--font-mono);
+		font-size: 0.82rem;
+		color: var(--text-subtle);
+	}
+
+	@media (min-width: 820px) {
+		.timeline-item {
+			grid-template-columns: minmax(240px, 0.42fr) 1fr;
+			gap: 2.25rem;
+		}
+
+		.edu-card {
+			flex-direction: row;
+			align-items: center;
+			gap: 1.4rem;
+		}
+	}
+</style>

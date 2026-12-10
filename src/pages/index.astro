@@ -109,6 +109,7 @@ import Layout from '../layouts/Layout.astro';
 	}
 
 	const initialHash = window.location.hash.replace('#', '');
+
 	if (validTabs.has(initialHash)) {
 		activateTab(initialHash, false);
 	}
@@ -119,14 +120,18 @@ import Layout from '../layouts/Layout.astro';
 	for (const btn of copyButtons) {
 		btn.addEventListener('click', async () => {
 			const email = btn.dataset.copyEmail;
+
 			if (!email || !navigator.clipboard) return;
+
 			try {
 				await navigator.clipboard.writeText(email);
 				const original = btn.textContent ?? 'Copy';
 				btn.textContent = 'Copied';
+
 				if (copyStatus) copyStatus.textContent = `Copied ${email}`;
 				window.setTimeout(() => {
 					btn.textContent = original;
+
 					if (copyStatus) copyStatus.textContent = '';
 				}, 1800);
 			} catch (_) {

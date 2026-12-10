@@ -8,9 +8,11 @@ interface Props {
 }
 
 const profileEntry = await getEntry('profile', 'profile');
+
 if (!profileEntry) {
 	throw new Error('Missing src/content/profile.md');
 }
+
 const profile = profileEntry.data;
 
 const {
@@ -60,6 +62,7 @@ const canonicalURL = Astro.site
 					var theme = stored === 'light' || stored === 'dark' ? stored : 'light';
 					document.documentElement.dataset.theme = theme;
 					var meta = document.querySelector('meta[name="theme-color"]');
+
 					if (meta) {
 						meta.setAttribute('content', theme === 'dark' ? '#09090b' : '#ffffff');
 					}

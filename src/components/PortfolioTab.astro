@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 
 const workEntries = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+
 const renderedWork = await Promise.all(
 	workEntries.map(async (entry) => ({
 		data: entry.data,

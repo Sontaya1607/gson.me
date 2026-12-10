@@ -20,7 +20,7 @@ const profile = defineCollection({
 			z.object({
 				value: z.string(),
 				label: z.string(),
-			})
+			}),
 		),
 		education: z.object({
 			institution: z.string(),
@@ -33,7 +33,7 @@ const profile = defineCollection({
 			z.object({
 				title: z.string(),
 				items: z.array(z.string()),
-			})
+			}),
 		),
 	}),
 });

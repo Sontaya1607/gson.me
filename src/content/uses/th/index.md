@@ -1,22 +1,12 @@
 ---
 title: เครื่องมือที่ใช้
-description: ภาษา เฟรมเวิร์ก และเครื่องมือที่ใช้พัฒนาและส่งมอบซอฟต์แวร์
+description: Hardware และ Software ที่ใช้สำหรับการพัฒนาซอฟต์แวร์
 ---
 
-## ภาษาและเฟรมเวิร์ก
+## Hardware
 
-- **ภาษาโปรแกรม:** TypeScript, JavaScript, Golang, SQL
-- **Frontend:** React.js, Next.js, Vue.js, Nuxt.js, Tailwind CSS
-- **Backend:** Node.js, NestJS
-- **ฐานข้อมูล:** PostgreSQL
+_กำลังอัปเดตเร็ว ๆ นี้_
 
-## DevOps และการทดสอบ
+## Software
 
-- **โครงสร้างพื้นฐาน:** Docker, Git, GitLab CI/CD, GCP
-- **การทดสอบ:** Cypress, Playwright, Jest
-
-## เว็บไซต์นี้
-
-- พัฒนาด้วย **Astro** และ Markdown Content Collections
-- ตรวจโค้ดและจัดรูปแบบด้วย **Oxlint** (`anti-slop`) และ **Oxfmt**
-- รันด้วย **Bun**
+_กำลังอัปเดตเร็ว ๆ นี้_

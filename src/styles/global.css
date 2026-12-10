@@ -1,54 +1,104 @@
 :root {
 	color-scheme: light;
-	--primary: #a8f335;
-	--primary-foreground: #17210d;
 
-	--accent: #8b5cf6;
-	--accent-foreground: #ffffff;
-	--accent-soft: #f0eafe;
+	/* Brand */
+	--primary: #e99b83;
+	--primary-hover: #d98970;
+	--primary-foreground: #39313a;
 
-	--background: #f7faf2;
+	--secondary: #91bbd9;
+	--secondary-foreground: #29313a;
+
+	--accent: #b8a5d9;
+	--accent-secondary: #ebd49a;
+	--accent-tertiary: #a6cbbe;
+
+	/* Background */
+	--background: #fff8f4;
 	--surface: #ffffff;
-	--surface-subtle: #eaf5d9;
-	--border: #d4f2a3;
+	--surface-secondary: #f8ede7;
+	--surface-tertiary: #eaf3f8;
 
-	--text: #26351b;
-	--text-muted: #657451;
+	/* Text */
+	--text-primary: #39313a;
+	--text-secondary: #766b70;
+	--text-muted: #a69a9e;
 
+	/* Border */
+	--border: #eadbd4;
+	--border-strong: #dcc9c0;
+
+	/* Status */
+	--success: #5d9c7a;
+	--success-bg: #e8f4ec;
+	--warning: #b98a3d;
+	--warning-bg: #fbf2df;
+	--error: #c66b70;
+	--error-bg: #f9e9e9;
+	--info: #628faf;
+	--info-bg: #eaf3f8;
+
+	/* Semantic aliases */
 	--bg: var(--background);
-	--fg: var(--text);
-	--fg-deep: var(--text);
-	--fg-deeper: var(--text);
+	--fg: var(--text-secondary);
+	--fg-deep: var(--text-primary);
+	--fg-deeper: var(--text-primary);
 	--fg-muted: var(--text-muted);
-	--accent-fg: var(--accent);
-	--hover-bg: var(--surface-subtle);
+	--accent-fg: #c97860;
+	--link-hover: #628faf;
+	--hover-bg: var(--surface-secondary);
 }
 
 .dark,
 [data-theme='dark'] {
 	color-scheme: dark;
-	--primary: #a8f335;
-	--primary-foreground: #17210d;
 
-	--accent: #a78bfa;
-	--accent-foreground: #171027;
-	--accent-soft: #30234a;
+	/* Brand */
+	--primary: #f0b09b;
+	--primary-hover: #f5c1af;
+	--primary-foreground: #39313a;
 
-	--background: #11150d;
-	--surface: #1b2115;
-	--surface-subtle: #27331b;
-	--border: #3b4c27;
+	--secondary: #a9cde5;
+	--secondary-foreground: #1d2029;
 
-	--text: #f0f5e9;
-	--text-muted: #a1ae91;
+	--accent: #c5b3e5;
+	--accent-secondary: #e6d49d;
+	--accent-tertiary: #aed8c9;
 
+	/* Background */
+	--background: #1d2029;
+	--surface: #282b36;
+	--surface-secondary: #343440;
+	--surface-tertiary: #303b49;
+
+	/* Text */
+	--text-primary: #f6f0ec;
+	--text-secondary: #c1b7bb;
+	--text-muted: #948b93;
+
+	/* Border */
+	--border: #41404a;
+	--border-strong: #56515d;
+
+	/* Status */
+	--success: #a2d6b5;
+	--success-bg: #244234;
+	--warning: #e7c98a;
+	--warning-bg: #493b26;
+	--error: #e7a5a8;
+	--error-bg: #492b31;
+	--info: #a6cbe3;
+	--info-bg: #293d50;
+
+	/* Semantic aliases */
 	--bg: var(--background);
-	--fg: var(--text);
-	--fg-deep: var(--text);
-	--fg-deeper: var(--text);
+	--fg: var(--text-secondary);
+	--fg-deep: var(--text-primary);
+	--fg-deeper: var(--text-primary);
 	--fg-muted: var(--text-muted);
-	--accent-fg: var(--accent);
-	--hover-bg: var(--surface-subtle);
+	--accent-fg: var(--primary);
+	--link-hover: var(--secondary);
+	--hover-bg: var(--surface-secondary);
 }
 
 :root {
@@ -149,8 +199,8 @@ button {
 }
 
 .prose-link:hover {
-	color: var(--accent-fg);
-	border-bottom-color: var(--accent-fg);
+	color: var(--link-hover);
+	border-bottom-color: var(--link-hover);
 }
 
 .section-heading {

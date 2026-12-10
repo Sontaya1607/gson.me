@@ -1,22 +1,12 @@
 ---
 title: Uses
-description: Tools, technologies, and stack I use to build and ship software.
+description: Hardware and software I use for development.
 ---
 
-## Languages & Frameworks
+## Hardware
 
-- **Languages:** TypeScript, JavaScript, Golang, SQL
-- **Frontend:** React.js, Next.js, Vue.js, Nuxt.js, Tailwind CSS
-- **Backend:** Node.js, NestJS
-- **Database:** PostgreSQL
+_Coming soon._
 
-## DevOps & Testing
+## Software
 
-- **Infrastructure:** Docker, Git, GitLab CI/CD, GCP
-- **Testing:** Cypress, Playwright, Jest
-
-## This Site
-
-- Built with **Astro** and Markdown Content Collections
-- Linted & formatted with **Oxlint** (`anti-slop`) and **Oxfmt**
-- Powered by **Bun**
+_Coming soon._

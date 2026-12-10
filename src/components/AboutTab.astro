@@ -1,9 +1,18 @@
 ---
-import { profile } from '../data/portfolio';
+import { getEntry, render } from 'astro:content';
+
+const profileEntry = await getEntry('profile', 'profile');
+if (!profileEntry) {
+	throw new Error('Missing src/content/profile.md');
+}
+const profile = profileEntry.data;
+const { Content } = await render(profileEntry);
 ---
 
 <div class="about-wrap">
-	<p class="about-text">{profile.summary}</p>
+	<div class="about-text">
+		<Content />
+	</div>
 
 	<dl class="contact-list">
 		<div class="contact-row">
@@ -39,7 +48,7 @@ import { profile } from '../data/portfolio';
 		gap: 1.5rem;
 	}
 
-	.about-text {
+	.about-text :global(p) {
 		font-size: 0.92rem;
 		color: var(--text-secondary);
 		max-width: 62ch;

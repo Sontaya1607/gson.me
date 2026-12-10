@@ -1,5 +1,11 @@
 ---
-import { profile } from '../data/portfolio';
+import { getEntry } from 'astro:content';
+
+const profileEntry = await getEntry('profile', 'profile');
+if (!profileEntry) {
+	throw new Error('Missing src/content/profile.md');
+}
+const profile = profileEntry.data;
 ---
 
 <footer class="site-footer page-wrap">

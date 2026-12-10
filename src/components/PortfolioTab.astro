@@ -1,17 +1,27 @@
 ---
-import { projects } from '../data/portfolio';
+import { getCollection, render } from 'astro:content';
+
+const workEntries = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+const renderedWork = await Promise.all(
+	workEntries.map(async (entry) => ({
+		data: entry.data,
+		Content: (await render(entry)).Content,
+	}))
+);
 ---
 
 <div class="work-grid">
 	{
-		projects.map((project) => (
+		renderedWork.map(({ data, Content }) => (
 			<article class="work-card">
 				<p class="work-card__meta">
-					{project.company} · {project.period}
+					{data.company} · {data.period}
 				</p>
-				<h2 class="work-card__title">{project.title}</h2>
-				<p class="work-card__summary">{project.summary}</p>
-				<p class="work-card__tech">{project.tech.join(' · ')}</p>
+				<h2 class="work-card__title">{data.title}</h2>
+				<div class="work-card__body">
+					<Content />
+				</div>
+				<p class="work-card__tech">{data.tech.join(' · ')}</p>
 			</article>
 		))
 	}
@@ -48,7 +58,7 @@ import { projects } from '../data/portfolio';
 		font-weight: 600;
 	}
 
-	.work-card__summary {
+	.work-card__body :global(p) {
 		font-size: 0.875rem;
 		color: var(--text-secondary);
 		line-height: 1.55;

@@ -1,11 +1,17 @@
 ---
 import '../styles/global.css';
-import { profile } from '../data/portfolio';
+import { getEntry } from 'astro:content';
 
 interface Props {
 	title?: string;
 	description?: string;
 }
+
+const profileEntry = await getEntry('profile', 'profile');
+if (!profileEntry) {
+	throw new Error('Missing src/content/profile.md');
+}
+const profile = profileEntry.data;
 
 const {
 	title = `${profile.name} (${profile.handle}) — ${profile.role}`,
@@ -25,7 +31,7 @@ const canonicalURL = Astro.site
 		<title>{title}</title>
 		<meta name="description" content={description} />
 		<meta name="generator" content={Astro.generator} />
-		<meta name="theme-color" content="#fafafa" />
+		<meta name="theme-color" content="#ffffff" />
 		<link rel="canonical" href={canonicalURL} />
 
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -55,7 +61,7 @@ const canonicalURL = Astro.site
 					document.documentElement.dataset.theme = theme;
 					var meta = document.querySelector('meta[name="theme-color"]');
 					if (meta) {
-						meta.setAttribute('content', theme === 'dark' ? '#09090b' : '#fafafa');
+						meta.setAttribute('content', theme === 'dark' ? '#09090b' : '#ffffff');
 					}
 				} catch (_) {
 					document.documentElement.dataset.theme = 'light';

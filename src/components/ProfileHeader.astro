@@ -1,11 +1,11 @@
 ---
-import { profile } from '../data/portfolio';
+import { getEntry } from 'astro:content';
 
-const stats = [
-	{ value: '6+ yrs', label: 'Experience' },
-	{ value: '6', label: 'Partners' },
-	{ value: '2', label: 'Elections' },
-];
+const profileEntry = await getEntry('profile', 'profile');
+if (!profileEntry) {
+	throw new Error('Missing src/content/profile.md');
+}
+const profile = profileEntry.data;
 ---
 
 <section class="profile-header" aria-labelledby="profile-name">
@@ -24,16 +24,14 @@ const stats = [
 				<span>·</span>
 				<span>{profile.location}</span>
 			</p>
-			<p class="profile-bio">
-				Software Engineer building production web apps with React, Next.js, Golang, and Node.js.
-			</p>
+			<p class="profile-bio">{profile.summary}</p>
 		</div>
 	</div>
 
 	<div class="profile-side">
 		<div class="stat-strip" aria-label="Highlights">
 			{
-				stats.map((stat) => (
+				profile.stats.map((stat) => (
 					<div class="stat-item">
 						<span class="stat-item__value">{stat.value}</span>
 						<span class="stat-item__label">{stat.label}</span>

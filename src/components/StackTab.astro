@@ -1,10 +1,16 @@
 ---
-import { skillCategories } from '../data/portfolio';
+import { getEntry } from 'astro:content';
+
+const profileEntry = await getEntry('profile', 'profile');
+if (!profileEntry) {
+	throw new Error('Missing src/content/profile.md');
+}
+const { skills } = profileEntry.data;
 ---
 
 <dl class="stack-list">
 	{
-		skillCategories.map((category) => (
+		skills.map((category) => (
 			<div class="stack-row">
 				<dt class="stack-row__label">{category.title}</dt>
 				<dd class="stack-row__value">{category.items.join(', ')}</dd>

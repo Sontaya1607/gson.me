@@ -1,0 +1,70 @@
+---
+import { projects } from '../data/portfolio';
+---
+
+<div class="work-grid">
+	{
+		projects.map((project) => (
+			<article class="work-card">
+				<p class="work-card__meta">
+					{project.company} · {project.period}
+				</p>
+				<h2 class="work-card__title">{project.title}</h2>
+				<p class="work-card__summary">{project.summary}</p>
+				<p class="work-card__tech">{project.tech.join(' · ')}</p>
+			</article>
+		))
+	}
+</div>
+
+<style>
+	.work-grid {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 1rem;
+	}
+
+	.work-card {
+		display: flex;
+		flex-direction: column;
+		gap: 0.45rem;
+		padding: 1.15rem 1.2rem;
+		border-radius: var(--radius-md);
+		border: 1px solid var(--border);
+		transition: border-color 0.15s ease;
+	}
+
+	.work-card:hover {
+		border-color: var(--border-strong);
+	}
+
+	.work-card__meta {
+		font-size: 0.78rem;
+		color: var(--text-muted);
+	}
+
+	.work-card__title {
+		font-size: 1rem;
+		font-weight: 600;
+	}
+
+	.work-card__summary {
+		font-size: 0.875rem;
+		color: var(--text-secondary);
+		line-height: 1.55;
+	}
+
+	.work-card__tech {
+		margin-top: auto;
+		padding-top: 0.4rem;
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		color: var(--text-muted);
+	}
+
+	@media (min-width: 680px) {
+		.work-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+</style>

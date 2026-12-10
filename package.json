@@ -15,12 +15,14 @@
 	},
 	"dependencies": {
 		"astro": "^7.4.14",
-		"astro-icon": "^1.2.0"
+		"astro-icon": "^1.2.0",
+		"three": "^0.187.0"
 	},
 	"devDependencies": {
 		"@iconify-json/carbon": "^1.2.30",
 		"@iconify-json/devicon": "^1.2.90",
 		"@oxlint/plugins": "1.97.0",
+		"@types/three": "^0.187.0",
 		"oxfmt": "^0.82.0",
 		"oxlint": "^1.97.0"
 	},

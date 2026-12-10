@@ -1,0 +1,388 @@
+---
+---
+
+<div
+	class="voxel-stage"
+	data-voxel-stage
+	aria-label="Interactive 3D voxel otter coding under a warm sunlit sakura tree"
+>
+	<div class="sun-glow" aria-hidden="true"></div>
+	<canvas class="voxel-canvas" data-voxel-canvas></canvas>
+</div>
+
+<style>
+	.voxel-stage {
+		position: relative;
+		width: 100%;
+		height: clamp(270px, 40vw, 350px);
+		margin-bottom: 1.5rem;
+		border-radius: 20px;
+		border: 1px solid var(--border);
+		overflow: hidden;
+		background: linear-gradient(155deg, #d7ecfa 0%, #fef1e4 52%, #fbd7cc 100%);
+		cursor: grab;
+		touch-action: pan-y;
+	}
+
+	:global(.dark) .voxel-stage,
+	:global([data-theme='dark']) .voxel-stage {
+		background: linear-gradient(155deg, #272236 0%, #231f30 52%, #2c222d 100%);
+	}
+
+	.voxel-stage:active {
+		cursor: grabbing;
+	}
+
+	.sun-glow {
+		position: absolute;
+		top: -35%;
+		left: -12%;
+		width: 280px;
+		height: 280px;
+		border-radius: 9999px;
+		background: radial-gradient(
+			circle,
+			rgba(255, 232, 184, 0.85) 0%,
+			rgba(255, 210, 170, 0.25) 45%,
+			transparent 70%
+		);
+		pointer-events: none;
+	}
+
+	:global(.dark) .sun-glow,
+	:global([data-theme='dark']) .sun-glow {
+		background: radial-gradient(
+			circle,
+			rgba(240, 176, 155, 0.28) 0%,
+			rgba(184, 165, 217, 0.12) 45%,
+			transparent 70%
+		);
+	}
+
+	.voxel-canvas {
+		position: relative;
+		z-index: 1;
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+
+	@media print {
+		.voxel-stage {
+			display: none !important;
+		}
+	}
+</style>
+
+<script>
+	import * as THREE from 'three';
+	import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+
+	const stages = Array.from(document.querySelectorAll<HTMLElement>('[data-voxel-stage]'));
+
+	for (const stage of stages) {
+		const canvas = stage.querySelector<HTMLCanvasElement>('[data-voxel-canvas]');
+
+		if (!canvas) continue;
+
+		const scene = new THREE.Scene();
+
+		const camera = new THREE.PerspectiveCamera(
+			32,
+			stage.clientWidth / Math.max(stage.clientHeight, 1),
+			0.1,
+			100,
+		);
+
+		camera.position.set(6.9, 5.2, 7.1);
+
+		const renderer = new THREE.WebGLRenderer({
+			canvas,
+			alpha: true,
+			antialias: true,
+		});
+
+		renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+		renderer.setSize(stage.clientWidth, stage.clientHeight, false);
+		renderer.shadowMap.enabled = true;
+		renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+		renderer.toneMapping = THREE.ACESFilmicToneMapping;
+		renderer.toneMappingExposure = 1.08;
+
+		const controls = new OrbitControls(camera, canvas);
+		controls.enableDamping = true;
+		controls.dampingFactor = 0.06;
+		controls.enableZoom = false;
+		controls.enablePan = false;
+		controls.autoRotate = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		controls.autoRotateSpeed = 0.8;
+		controls.minPolarAngle = Math.PI / 4.5;
+		controls.maxPolarAngle = Math.PI / 2.2;
+		controls.target.set(0, 1.0, 0);
+
+		// Warm Golden Sunlight
+		const ambient = new THREE.AmbientLight(0xfff1e2, 1.45);
+		scene.add(ambient);
+
+		const sunLight = new THREE.DirectionalLight(0xffe0b5, 2.15);
+		sunLight.position.set(-5.5, 10, 6.5);
+		sunLight.castShadow = true;
+		sunLight.shadow.mapSize.set(1024, 1024);
+		sunLight.shadow.camera.near = 1;
+		sunLight.shadow.camera.far = 28;
+		sunLight.shadow.camera.left = -5.5;
+		sunLight.shadow.camera.right = 5.5;
+		sunLight.shadow.camera.top = 5.5;
+		sunLight.shadow.camera.bottom = -5.5;
+		sunLight.shadow.bias = -0.001;
+		scene.add(sunLight);
+
+		const skyFill = new THREE.DirectionalLight(0xffcad4, 0.85);
+		skyFill.position.set(6, 5, -5);
+		scene.add(skyFill);
+
+		const root = new THREE.Group();
+		scene.add(root);
+
+		const matCache = new Map<number, THREE.MeshStandardMaterial>();
+
+		function getMat(color: number, emissive = 0x000000): THREE.MeshStandardMaterial {
+			const key = emissive === 0x000000 ? color : color * 16777216 + emissive;
+			const cached = matCache.get(key);
+
+			if (cached) return cached;
+
+			const mat = new THREE.MeshStandardMaterial({
+				color,
+				roughness: 0.78,
+				metalness: 0.04,
+				emissive,
+				emissiveIntensity: emissive === 0x000000 ? 0 : 0.45,
+			});
+
+			matCache.set(key, mat);
+
+			return mat;
+		}
+
+		function box(
+			parent: THREE.Object3D,
+			w: number,
+			h: number,
+			d: number,
+			x: number,
+			y: number,
+			z: number,
+			color: number,
+			emissive = 0x000000,
+		): THREE.Mesh {
+			const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), getMat(color, emissive));
+			mesh.position.set(x, y, z);
+			mesh.castShadow = true;
+			mesh.receiveShadow = true;
+			parent.add(mesh);
+
+			return mesh;
+		}
+
+		// Palette (Warm Sunlit Sakura + Peach & Sky)
+		const PEACH = 0xe99b83;
+		const PEACH_DARK = 0xc97860;
+		const CREAM = 0xfff8f4;
+		const SKY = 0x91bbd9;
+		const SKY_LIGHT = 0xd5eaf5;
+		const LAVENDER = 0xb8a5d9;
+		const BUTTER = 0xebd49a;
+		const SAKURA_LIGHT = 0xffd6e0;
+		const SAKURA = 0xffb3c6;
+		const SAKURA_DEEP = 0xf48fb1;
+		const GRASS = 0x96c79c;
+		const GRASS_DARK = 0x6ea679;
+		const WOOD = 0xdcb894;
+		const TRUNK = 0x5c3d34;
+		const SOIL = 0x63483b;
+		const SOIL_DARK = 0x453127;
+		const DARK_INK = 0x39313a;
+
+		// 1. Square Spring Meadow + Earth Slab
+		box(root, 4.7, 0.2, 4.7, 0, -0.1, 0, GRASS);
+		box(root, 4.72, 0.12, 4.72, 0, -0.26, 0, GRASS_DARK);
+		box(root, 4.7, 0.4, 4.7, 0, -0.52, 0, SOIL);
+		box(root, 4.66, 0.16, 4.66, 0, -0.8, 0, SOIL_DARK);
+
+		// Fallen sakura petals scattered on grass
+		box(root, 0.14, 0.03, 0.14, -1.2, 0.015, 0.9, SAKURA_LIGHT);
+		box(root, 0.12, 0.03, 0.12, -0.9, 0.015, 1.5, SAKURA);
+		box(root, 0.14, 0.03, 0.14, 1.6, 0.015, -0.9, SAKURA_LIGHT);
+		box(root, 0.12, 0.03, 0.12, 1.3, 0.015, 1.4, SAKURA);
+
+		// Wooden deck platform under desk
+		box(root, 2.9, 0.06, 2.5, 0.35, 0.03, 0.15, 0xf2e4d6);
+
+		// 2. Lush Voxel Sakura Tree (back-left corner)
+		const tree = new THREE.Group();
+		tree.position.set(-1.55, 0, -1.35);
+		root.add(tree);
+
+		// Trunk & branches
+		box(tree, 0.42, 1.45, 0.42, 0, 0.72, 0, TRUNK);
+		box(tree, 0.28, 0.7, 0.28, 0.22, 1.5, 0.18, TRUNK);
+		box(tree, 0.24, 0.55, 0.24, -0.2, 1.42, -0.1, TRUNK);
+
+		// Layered fluffy Sakura canopy
+		box(tree, 1.85, 0.65, 1.75, 0.15, 2.05, 0.15, SAKURA);
+		box(tree, 1.35, 0.55, 1.35, -0.35, 2.38, -0.1, SAKURA_LIGHT);
+		box(tree, 1.25, 0.5, 1.2, 0.65, 2.25, 0.5, SAKURA_LIGHT);
+		box(tree, 0.95, 0.42, 0.95, 0.1, 2.75, 0.1, SAKURA_DEEP);
+		box(tree, 0.75, 0.35, 0.75, 0.95, 1.85, 0.75, SAKURA);
+
+		// 3. Startup Desk + Ultrawide Monitor
+		box(root, 2.55, 0.14, 1.15, 0.45, 0.92, -0.65, WOOD);
+		box(root, 0.14, 0.88, 0.14, -0.7, 0.44, -1.1, DARK_INK);
+		box(root, 0.14, 0.88, 0.14, 1.6, 0.44, -1.1, DARK_INK);
+		box(root, 0.14, 0.88, 0.14, -0.7, 0.44, -0.2, DARK_INK);
+		box(root, 0.14, 0.88, 0.14, 1.6, 0.44, -0.2, DARK_INK);
+
+		// Ultrawide Monitor
+		box(root, 0.32, 0.05, 0.24, 0.35, 1.01, -0.96, DARK_INK);
+		box(root, 0.1, 0.26, 0.08, 0.35, 1.15, -1.0, DARK_INK);
+		box(root, 1.32, 0.68, 0.07, 0.35, 1.54, -1.0, DARK_INK);
+		box(root, 1.2, 0.56, 0.02, 0.35, 1.54, -0.96, 0x242836, 0x1d2029);
+		box(root, 0.4, 0.05, 0.02, 0.04, 1.7, -0.94, PEACH, PEACH);
+		box(root, 0.52, 0.05, 0.02, 0.16, 1.59, -0.94, SKY, SKY);
+		box(root, 0.34, 0.05, 0.02, 0.08, 1.48, -0.94, LAVENDER, LAVENDER);
+		box(root, 0.44, 0.05, 0.02, 0.18, 1.37, -0.94, SAKURA, SAKURA);
+
+		// Keyboard & Mouse
+		box(root, 0.7, 0.04, 0.24, 0.35, 1.01, -0.4, CREAM);
+		box(root, 0.12, 0.04, 0.16, 0.88, 1.01, -0.4, CREAM);
+
+		// Coffee Mug + Steam
+		box(root, 0.22, 0.24, 0.22, 1.34, 1.11, -0.48, LAVENDER);
+		box(root, 0.16, 0.03, 0.16, 1.34, 1.22, -0.48, TRUNK);
+		box(root, 0.07, 0.12, 0.05, 1.47, 1.11, -0.48, LAVENDER);
+
+		const steam1 = box(root, 0.07, 0.07, 0.07, 1.33, 1.36, -0.48, CREAM);
+		const steam2 = box(root, 0.06, 0.06, 0.06, 1.38, 1.52, -0.46, CREAM);
+
+		// Cozy Beanbag (front-right)
+		box(root, 0.78, 0.32, 0.78, 1.6, 0.16, 1.35, BUTTER);
+		box(root, 0.58, 0.18, 0.58, 1.6, 0.4, 1.35, PEACH);
+
+		// 4. Voxel Office Chair
+		box(root, 0.84, 0.12, 0.78, 0.35, 0.54, 0.48, SKY);
+		box(root, 0.84, 0.8, 0.12, 0.35, 0.98, 0.84, SKY);
+		box(root, 0.14, 0.48, 0.14, 0.35, 0.26, 0.48, DARK_INK);
+		box(root, 0.7, 0.08, 0.1, 0.35, 0.06, 0.48, DARK_INK);
+		box(root, 0.1, 0.08, 0.7, 0.35, 0.06, 0.48, DARK_INK);
+
+		// 5. Boxy Voxel Nerd-Dev Otter
+		const otter = new THREE.Group();
+		otter.position.set(0.35, 0.6, 0.38);
+		otter.rotation.y = Math.PI;
+		root.add(otter);
+
+		box(otter, 0.74, 0.72, 0.6, 0, 0.36, 0, PEACH);
+		box(otter, 0.48, 0.52, 0.08, 0, 0.34, 0.3, CREAM);
+		box(otter, 0.86, 0.18, 0.74, 0, 0.76, 0.02, SKY);
+
+		const head = new THREE.Group();
+		head.position.set(0, 1.18, 0.04);
+		otter.add(head);
+
+		box(head, 0.82, 0.7, 0.74, 0, 0, 0, PEACH);
+		box(head, 0.5, 0.26, 0.16, 0, -0.14, 0.4, CREAM);
+		box(head, 0.14, 0.09, 0.08, 0, -0.06, 0.5, DARK_INK);
+		box(head, 0.18, 0.22, 0.16, -0.32, 0.42, -0.04, PEACH_DARK);
+		box(head, 0.18, 0.22, 0.16, 0.32, 0.42, -0.04, PEACH_DARK);
+		box(head, 0.15, 0.15, 0.14, 0, 0.42, 0.06, PEACH);
+
+		// Nerd Glasses
+		box(head, 0.28, 0.24, 0.08, -0.2, 0.08, 0.4, DARK_INK);
+		box(head, 0.28, 0.24, 0.08, 0.2, 0.08, 0.4, DARK_INK);
+		box(head, 0.14, 0.06, 0.08, 0, 0.1, 0.4, DARK_INK);
+		box(head, 0.18, 0.15, 0.04, -0.2, 0.08, 0.43, SKY_LIGHT, 0x3b4c5e);
+		box(head, 0.18, 0.15, 0.04, 0.2, 0.08, 0.43, SKY_LIGHT, 0x3b4c5e);
+		box(head, 0.08, 0.08, 0.04, -0.19, 0.08, 0.45, DARK_INK);
+		box(head, 0.08, 0.08, 0.04, 0.19, 0.08, 0.45, DARK_INK);
+
+		// Tail
+		box(otter, 0.24, 0.2, 0.5, 0, 0.16, -0.48, PEACH_DARK);
+
+		// Animated Typing Paws
+		const leftPaw = new THREE.Group();
+		leftPaw.position.set(-0.32, 0.52, 0.4);
+		otter.add(leftPaw);
+		box(leftPaw, 0.2, 0.16, 0.46, 0, 0, 0.2, PEACH);
+		box(leftPaw, 0.18, 0.12, 0.14, 0, -0.03, 0.42, CREAM);
+
+		const rightPaw = new THREE.Group();
+		rightPaw.position.set(0.32, 0.52, 0.4);
+		otter.add(rightPaw);
+		box(rightPaw, 0.2, 0.16, 0.46, 0, 0, 0.2, PEACH);
+		box(rightPaw, 0.18, 0.12, 0.14, 0, -0.03, 0.42, CREAM);
+
+		// 6. Drifting 3D Sakura Petals
+		const petalCount = 42;
+		const petals: THREE.Mesh[] = [];
+		const petalGeo = new THREE.BoxGeometry(0.11, 0.025, 0.08);
+
+		for (let i = 0; i < petalCount; i++) {
+			const color = i % 2 === 0 ? SAKURA_LIGHT : SAKURA;
+			const petal = new THREE.Mesh(petalGeo, getMat(color));
+			petal.position.set(
+				(Math.random() - 0.5) * 8.5,
+				Math.random() * 5.2,
+				(Math.random() - 0.5) * 8.5,
+			);
+			petal.rotation.set(Math.random() * 3, Math.random() * 3, Math.random() * 3);
+			scene.add(petal);
+			petals.push(petal);
+		}
+
+		const resizeObserver = new ResizeObserver(() => {
+			const w = stage.clientWidth;
+			const h = Math.max(stage.clientHeight, 1);
+			camera.aspect = w / h;
+			camera.updateProjectionMatrix();
+			renderer.setSize(w, h, false);
+		});
+
+		resizeObserver.observe(stage);
+
+		const clock = new THREE.Clock();
+		const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+		function animate() {
+			window.requestAnimationFrame(animate);
+
+			const t = clock.getElapsedTime();
+
+			if (!reducedMotion) {
+				leftPaw.position.y = 0.5 + Math.max(0, Math.sin(t * 14)) * 0.08;
+				rightPaw.position.y = 0.5 + Math.max(0, Math.sin(t * 14 + Math.PI)) * 0.08;
+				head.rotation.x = Math.sin(t * 3.2) * 0.045;
+				steam1.position.y = 1.34 + ((t * 0.32) % 0.4);
+				steam2.position.y = 1.34 + (((t + 0.55) * 0.32) % 0.4);
+
+				for (let i = 0; i < petals.length; i++) {
+					const petal = petals[i];
+					petal.position.y -= 0.011;
+					petal.position.x += 0.008 + Math.sin(t * 1.5 + i) * 0.004;
+					petal.rotation.x += 0.015;
+					petal.rotation.z += 0.012;
+
+					if (petal.position.y < -0.6 || petal.position.x > 4.6) {
+						petal.position.y = 4.6 + Math.random() * 1.2;
+						petal.position.x = -4.2 + Math.random() * 6.5;
+					}
+				}
+			}
+
+			controls.update();
+			renderer.render(scene, camera);
+		}
+
+		animate();
+	}
+</script>

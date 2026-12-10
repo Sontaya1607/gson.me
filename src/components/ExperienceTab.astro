@@ -1,26 +1,40 @@
 ---
-import { education, experiences } from '../data/portfolio';
+import { getCollection, getEntry, render } from 'astro:content';
+
+const profileEntry = await getEntry('profile', 'profile');
+if (!profileEntry) {
+	throw new Error('Missing src/content/profile.md');
+}
+const { education } = profileEntry.data;
+
+const experienceEntries = (await getCollection('experience')).sort(
+	(a, b) => a.data.order - b.data.order
+);
+const renderedExperience = await Promise.all(
+	experienceEntries.map(async (entry) => ({
+		data: entry.data,
+		Content: (await render(entry)).Content,
+	}))
+);
 ---
 
 <div class="exp-list">
 	{
-		experiences.map((exp) => (
+		renderedExperience.map(({ data, Content }) => (
 			<article class="exp-item">
 				<div class="exp-head">
 					<div>
-						<h2 class="exp-role">{exp.role}</h2>
+						<h2 class="exp-role">{data.role}</h2>
 						<p class="exp-company">
-							{exp.company} · {exp.location}
+							{data.company} · {data.location}
 						</p>
 					</div>
-					<span class="exp-period">{exp.period}</span>
+					<span class="exp-period">{data.period}</span>
 				</div>
 
-				<ul class="exp-bullets">
-					{exp.highlights.map((bullet) => (
-						<li>{bullet}</li>
-					))}
-				</ul>
+				<div class="exp-body">
+					<Content />
+				</div>
 			</article>
 		))
 	}
@@ -87,14 +101,14 @@ import { education, experiences } from '../data/portfolio';
 		color: var(--text-muted);
 	}
 
-	.exp-bullets {
+	.exp-body :global(ul) {
 		list-style: none;
 		display: flex;
 		flex-direction: column;
 		gap: 0.45rem;
 	}
 
-	.exp-bullets li {
+	.exp-body :global(li) {
 		position: relative;
 		padding-left: 0.95rem;
 		font-size: 0.875rem;
@@ -102,7 +116,7 @@ import { education, experiences } from '../data/portfolio';
 		line-height: 1.55;
 	}
 
-	.exp-bullets li::before {
+	.exp-body :global(li::before) {
 		content: '–';
 		position: absolute;
 		left: 0;

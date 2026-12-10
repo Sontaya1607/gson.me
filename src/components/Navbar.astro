@@ -23,7 +23,7 @@ const isAbout = !isUses;
 
 <header class="site-nav">
 	<a href={`/${lang}/`} class="site-nav__brand">
-		<span class="brand-dot" aria-hidden="true"></span>
+		<img src="/logo.jpg" alt="" width="26" height="26" class="brand-logo" />
 		<span>{profile.handle}</span>
 	</a>
 
@@ -119,11 +119,12 @@ const isAbout = !isUses;
 		transition: opacity 0.2s ease;
 	}
 
-	.brand-dot {
-		width: 8px;
-		height: 8px;
-		border-radius: 9999px;
-		background-color: var(--accent);
+	.brand-logo {
+		width: 26px;
+		height: 26px;
+		border-radius: 7px;
+		object-fit: cover;
+		display: block;
 	}
 
 	.site-nav__brand:hover {
@@ -156,7 +157,7 @@ const isAbout = !isUses;
 	.nav-link.is-active {
 		opacity: 1;
 		color: var(--fg-deeper);
-		border-bottom-color: var(--accent);
+		border-bottom-color: var(--primary);
 	}
 
 	.nav-icon {
@@ -204,10 +205,11 @@ const isAbout = !isUses;
 		const current = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
 		const next = current === 'dark' ? 'light' : 'dark';
 		document.documentElement.dataset.theme = next;
+		document.documentElement.classList.toggle('dark', next === 'dark');
 		syncThemeLabel(next);
 
 		if (metaThemeColor) {
-			metaThemeColor.setAttribute('content', next === 'dark' ? '#14110f' : '#faf8f5');
+			metaThemeColor.setAttribute('content', next === 'dark' ? '#11150d' : '#f7faf2');
 		}
 
 		try {

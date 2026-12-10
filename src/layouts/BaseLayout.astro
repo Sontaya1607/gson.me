@@ -41,14 +41,14 @@ const thURL = new URL(getLocalizedPath(Astro.url.pathname, 'th'), siteBase).toSt
 		<title>{title}</title>
 		<meta name="description" content={description} />
 		<meta name="generator" content={Astro.generator} />
-		<meta name="theme-color" content="#faf8f5" />
+		<meta name="theme-color" content="#f7faf2" />
 		<link rel="canonical" href={canonicalURL} />
 		<link rel="alternate" hreflang="en" href={enURL} />
 		<link rel="alternate" hreflang="th" href={thURL} />
 		<link rel="alternate" hreflang="x-default" href={enURL} />
 
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
+		<link rel="icon" type="image/jpeg" href="/logo.jpg" />
+		<link rel="apple-touch-icon" href="/logo.jpg" />
 
 		<meta property="og:type" content="website" />
 		<meta property="og:title" content={title} />
@@ -68,10 +68,11 @@ const thURL = new URL(getLocalizedPath(Astro.url.pathname, 'th'), siteBase).toSt
 					var stored = localStorage.getItem('gson-theme');
 					var theme = stored === 'light' || stored === 'dark' ? stored : 'light';
 					document.documentElement.dataset.theme = theme;
+					document.documentElement.classList.toggle('dark', theme === 'dark');
 					var meta = document.querySelector('meta[name="theme-color"]');
 
 					if (meta) {
-						meta.setAttribute('content', theme === 'dark' ? '#14110f' : '#faf8f5');
+						meta.setAttribute('content', theme === 'dark' ? '#11150d' : '#f7faf2');
 					}
 				} catch (_) {
 					document.documentElement.dataset.theme = 'light';

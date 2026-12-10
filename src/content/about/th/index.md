@@ -50,7 +50,7 @@ skills:
     items:
       - Cypress
       - Playwright
-      - Jest
+      - Vitest
 ---
 
 สวัสดีครับ ผม สนธยา รุ่งสอาด (**กอล์ฟ**) เป็น Software Engineer ประจำอยู่ที่กรุงเทพมหานคร ประเทศไทย

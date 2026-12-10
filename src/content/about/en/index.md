@@ -50,7 +50,7 @@ skills:
     items:
       - Cypress
       - Playwright
-      - Jest
+      - Vitest
 ---
 
 Hey, I'm Sontaya Rungsaard (**Golf**), a software engineer based in Bangkok, Thailand.

@@ -10,14 +10,14 @@ if (!profileEntry) {
 const { education } = profileEntry.data;
 
 const experienceEntries = (await getCollection('experience')).sort(
-	(a, b) => a.data.order - b.data.order
+	(a, b) => a.data.order - b.data.order,
 );
 
 const renderedExperience = await Promise.all(
 	experienceEntries.map(async (entry) => ({
 		data: entry.data,
 		Content: (await render(entry)).Content,
-	}))
+	})),
 );
 ---
 
@@ -42,6 +42,8 @@ const renderedExperience = await Promise.all(
 		))
 	}
 
+	<hr class="divider" />
+
 	<div class="edu-row">
 		<div>
 			<h2 class="exp-role">{education.institution}</h2>
@@ -59,23 +61,20 @@ const renderedExperience = await Promise.all(
 		flex-direction: column;
 	}
 
-	.exp-item,
-	.edu-row {
-		padding-block: 1.35rem;
-		border-bottom: 1px solid var(--border);
+	.exp-item {
+		margin-bottom: 2.25rem;
 	}
 
-	.exp-item:first-child {
-		padding-top: 0.25rem;
+	.exp-item:last-of-type {
+		margin-bottom: 0;
 	}
 
 	.edu-row {
-		border-bottom: 0;
 		display: flex;
 		flex-wrap: wrap;
 		align-items: baseline;
 		justify-content: space-between;
-		gap: 0.5rem;
+		gap: 0.4rem 1rem;
 	}
 
 	.exp-head {
@@ -88,41 +87,42 @@ const renderedExperience = await Promise.all(
 	}
 
 	.exp-role {
-		font-size: 1rem;
+		font-size: 1.02rem;
 		font-weight: 600;
+		color: var(--fg-deeper);
 	}
 
 	.exp-company {
-		font-size: 0.85rem;
-		color: var(--text-muted);
+		font-size: 0.88rem;
+		color: var(--fg-muted);
 		margin-top: 0.15rem;
 	}
 
 	.exp-period {
 		font-family: var(--font-mono);
 		font-size: 0.78rem;
-		color: var(--text-muted);
+		color: var(--fg-muted);
 	}
 
 	.exp-body :global(ul) {
 		list-style: none;
 		display: flex;
 		flex-direction: column;
-		gap: 0.45rem;
+		gap: 0.5rem;
 	}
 
 	.exp-body :global(li) {
 		position: relative;
-		padding-left: 0.95rem;
-		font-size: 0.875rem;
-		color: var(--text-secondary);
-		line-height: 1.55;
+		padding-left: 1rem;
+		font-size: 0.92rem;
+		color: var(--fg);
+		line-height: 1.65;
 	}
 
 	.exp-body :global(li::before) {
 		content: '–';
 		position: absolute;
 		left: 0;
-		color: var(--text-muted);
+		color: var(--fg-muted);
 	}
 </style>

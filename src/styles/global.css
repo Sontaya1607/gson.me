@@ -2,39 +2,34 @@
 [data-theme='light'] {
 	color-scheme: light;
 	--bg: #ffffff;
-	--surface: #ffffff;
-	--surface-muted: #f4f4f5;
-	--border: #e4e4e7;
-	--border-strong: #d4d4d8;
-	--text: #18181b;
-	--text-secondary: #52525b;
-	--text-muted: #71717a;
-	--ink: #18181b;
-	--ink-inverse: #ffffff;
-	--online: #16a34a;
+	--fg: #52525b;
+	--fg-deep: #18181b;
+	--fg-deeper: #09090b;
+	--fg-muted: #71717a;
+	--accent: #c8f336;
+	--accent-fg: #4d6b00;
+	--accent-soft: rgba(200, 243, 54, 0.28);
+	--border: rgba(125, 125, 125, 0.22);
+	--hover-bg: rgba(200, 243, 54, 0.14);
 }
 
 [data-theme='dark'] {
 	color-scheme: dark;
-	--bg: #09090b;
-	--surface: #09090b;
-	--surface-muted: #18181b;
-	--border: #27272a;
-	--border-strong: #3f3f46;
-	--text: #fafafa;
-	--text-secondary: #a1a1aa;
-	--text-muted: #71717a;
-	--ink: #fafafa;
-	--ink-inverse: #09090b;
-	--online: #22c55e;
+	--bg: #050505;
+	--fg: #b4b4bc;
+	--fg-deep: #e4e4e7;
+	--fg-deeper: #ffffff;
+	--fg-muted: #71717a;
+	--accent: #c8f336;
+	--accent-fg: #c8f336;
+	--accent-soft: rgba(200, 243, 54, 0.16);
+	--border: rgba(125, 125, 125, 0.22);
+	--hover-bg: rgba(200, 243, 54, 0.08);
 }
 
 :root {
 	--font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 	--font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-	--radius-sm: 8px;
-	--radius-md: 12px;
-	--radius-full: 9999px;
 }
 
 *,
@@ -51,20 +46,25 @@ html {
 body {
 	margin: 0;
 	background-color: var(--bg);
-	color: var(--text);
+	color: var(--fg);
 	font-family: var(--font-sans);
-	font-size: 0.9375rem;
-	line-height: 1.6;
+	font-size: 1rem;
+	line-height: 1.75;
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+	background-color: var(--accent);
+	color: #09090b;
 }
 
 h1,
 h2,
 h3 {
 	margin: 0;
-	color: var(--text);
-	letter-spacing: -0.025em;
+	color: var(--fg-deeper);
+	letter-spacing: -0.02em;
 	line-height: 1.25;
 }
 
@@ -73,6 +73,11 @@ ul,
 ol {
 	margin: 0;
 	padding: 0;
+}
+
+strong {
+	color: var(--fg-deep);
+	font-weight: 600;
 }
 
 a {
@@ -86,8 +91,8 @@ button {
 }
 
 :focus-visible {
-	outline: 2px solid var(--ink);
-	outline-offset: 2px;
+	outline: 1.5px solid var(--accent-fg);
+	outline-offset: 3px;
 }
 
 .skip-link {
@@ -95,59 +100,51 @@ button {
 	top: -100%;
 	left: 1rem;
 	z-index: 1000;
-	padding: 0.5rem 0.85rem;
-	border-radius: var(--radius-sm);
-	background: var(--ink);
-	color: var(--ink-inverse);
-	font-size: 0.8125rem;
+	padding: 0.45rem 0.85rem;
+	background: var(--accent);
+	color: #09090b;
+	font-size: 0.825rem;
+	font-weight: 500;
 }
 
 .skip-link:focus {
 	top: 1rem;
 }
 
-.page-wrap {
-	width: min(820px, calc(100% - 2.5rem));
+.prose-wrap {
+	width: min(65ch, calc(100% - 3rem));
 	margin-inline: auto;
 }
 
-.btn {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	gap: 0.4rem;
-	padding: 0.48rem 0.9rem;
-	border-radius: var(--radius-full);
-	border: 1px solid transparent;
-	font-size: 0.825rem;
-	font-weight: 500;
-	line-height: 1.2;
-	cursor: pointer;
-	white-space: nowrap;
+.prose-link {
+	color: var(--fg-deep);
+	border-bottom: 1px solid var(--border);
 	transition:
-		background-color 0.15s ease,
-		border-color 0.15s ease,
-		opacity 0.15s ease;
+		border-color 0.2s ease,
+		color 0.2s ease;
 }
 
-.btn-primary {
-	background-color: var(--ink);
-	color: var(--ink-inverse);
+.prose-link:hover {
+	color: var(--accent-fg);
+	border-bottom-color: var(--accent-fg);
 }
 
-.btn-primary:hover {
-	opacity: 0.86;
+.section-heading {
+	font-size: 0.82rem;
+	font-family: var(--font-mono);
+	font-weight: 500;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: var(--accent-fg);
+	margin-bottom: 1.15rem;
 }
 
-.btn-secondary {
-	background-color: transparent;
-	color: var(--text);
-	border-color: var(--border);
-}
-
-.btn-secondary:hover {
-	background-color: var(--surface-muted);
-	border-color: var(--border-strong);
+.divider {
+	width: 50px;
+	height: 1px;
+	background-color: var(--border);
+	margin: 2.5rem auto;
+	border: 0;
 }
 
 .sr-only {
@@ -163,14 +160,13 @@ button {
 }
 
 @media print {
-	.top-bar,
-	.tab-bar,
+	.site-nav,
 	.copy-btn {
 		display: none !important;
 	}
 
 	.tab-panel {
 		display: block !important;
-		margin-top: 1.5rem;
+		margin-top: 2rem;
 	}
 }

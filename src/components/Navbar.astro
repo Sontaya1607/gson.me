@@ -1,14 +1,27 @@
 ---
+import { getEntry } from 'astro:content';
+
+const profileEntry = await getEntry('profile', 'profile');
+
+if (!profileEntry) {
+	throw new Error('Missing src/content/profile.md');
+}
+
+const profile = profileEntry.data;
+
 const tabs = [
-	{ id: 'work', label: 'Work' },
-	{ id: 'experience', label: 'Experience' },
-	{ id: 'stack', label: 'Stack' },
 	{ id: 'about', label: 'About' },
+	{ id: 'uses', label: 'Uses' },
 ] as const;
 ---
 
-<header class="floating-bar">
-	<nav class="pill-menu" role="tablist" aria-label="Portfolio sections">
+<header class="site-nav">
+	<a href="#top" class="site-nav__brand" data-tab-btn="about">
+		<span class="brand-dot" aria-hidden="true"></span>
+		<span>{profile.handle}</span>
+	</a>
+
+	<nav class="site-nav__right" role="tablist" aria-label="Main navigation">
 		{
 			tabs.map((tab, idx) => (
 				<button
@@ -17,7 +30,7 @@ const tabs = [
 					id={`tab-${tab.id}`}
 					aria-controls={`panel-${tab.id}`}
 					aria-selected={idx === 0 ? 'true' : 'false'}
-					class={`pill-tab ${idx === 0 ? 'is-active' : ''}`}
+					class={`nav-link ${idx === 0 ? 'is-active' : ''}`}
 					data-tab-btn={tab.id}
 				>
 					{tab.label}
@@ -25,17 +38,32 @@ const tabs = [
 			))
 		}
 
+		<a
+			href={profile.github}
+			target="_blank"
+			rel="noopener noreferrer"
+			class="nav-icon"
+			aria-label="GitHub"
+			title="GitHub"
+		>
+			<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+				<path
+					d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"
+				></path>
+			</svg>
+		</a>
+
 		<button
 			id="theme-toggle"
 			type="button"
-			class="theme-btn"
+			class="nav-icon"
 			aria-label="Switch to dark theme"
-			title="Toggle theme"
+			title="Toggle color scheme"
 		>
 			<svg
 				class="icon-sun"
-				width="16"
-				height="16"
+				width="17"
+				height="17"
 				viewBox="0 0 24 24"
 				fill="none"
 				stroke="currentColor"
@@ -56,8 +84,8 @@ const tabs = [
 			</svg>
 			<svg
 				class="icon-moon"
-				width="16"
-				height="16"
+				width="17"
+				height="17"
 				viewBox="0 0 24 24"
 				fill="none"
 				stroke="currentColor"
@@ -73,91 +101,91 @@ const tabs = [
 </header>
 
 <style>
-	.floating-bar {
-		position: sticky;
-		top: 0;
-		z-index: 40;
+	.site-nav {
 		display: flex;
-		justify-content: center;
-		padding: 1.25rem 1rem 0.75rem;
-		pointer-events: none;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1.5rem;
+		padding: 1.75rem clamp(1.25rem, 4vw, 2.5rem);
 	}
 
-	.pill-menu {
-		pointer-events: auto;
+	.site-nav__brand {
 		display: inline-flex;
 		align-items: center;
-		gap: 0.25rem;
-		padding: 0.4rem 0.65rem 0.4rem 0.9rem;
-		border-radius: var(--radius-full);
-		background-color: color-mix(in srgb, var(--surface) 92%, transparent);
-		backdrop-filter: blur(12px);
-		-webkit-backdrop-filter: blur(12px);
-		border: 1px solid var(--border);
-		box-shadow: 0 2px 14px -4px rgba(0, 0, 0, 0.08);
-		max-width: 100%;
-		overflow-x: auto;
-		scrollbar-width: none;
-	}
-
-	.pill-menu::-webkit-scrollbar {
-		display: none;
-	}
-
-	.pill-tab {
-		border: 0;
-		background: transparent;
-		padding: 0.35rem 0.65rem;
-		border-radius: var(--radius-full);
-		font-size: 0.875rem;
-		font-weight: 400;
-		color: var(--text-muted);
-		cursor: pointer;
-		white-space: nowrap;
-		transition: color 0.15s ease;
-	}
-
-	.pill-tab:hover {
-		color: var(--text);
-	}
-
-	.pill-tab.is-active {
-		color: var(--text);
+		gap: 0.45rem;
+		font-family: var(--font-mono);
+		font-size: 0.9rem;
 		font-weight: 500;
+		color: var(--fg-deep);
+		transition: opacity 0.2s ease;
 	}
 
-	.theme-btn {
+	.brand-dot {
+		width: 8px;
+		height: 8px;
+		border-radius: 9999px;
+		background-color: var(--accent);
+	}
+
+	.site-nav__brand:hover {
+		opacity: 0.85;
+	}
+
+	.site-nav__right {
+		display: flex;
+		align-items: center;
+		gap: clamp(0.9rem, 2.4vw, 1.4rem);
+	}
+
+	.nav-link {
+		border: 0;
+		background: transparent;
+		padding: 0 0 2px;
+		font-size: 0.925rem;
+		color: var(--fg);
+		opacity: 0.65;
+		cursor: pointer;
+		border-bottom: 1.5px solid transparent;
+		transition:
+			opacity 0.2s ease,
+			border-color 0.2s ease,
+			color 0.2s ease;
+	}
+
+	.nav-link:hover {
+		opacity: 1;
+		color: var(--fg-deeper);
+	}
+
+	.nav-link.is-active {
+		opacity: 1;
+		color: var(--fg-deeper);
+		border-bottom-color: var(--accent);
+	}
+
+	.nav-icon {
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		width: 2rem;
-		height: 2rem;
-		margin-left: 0.15rem;
-		border-radius: var(--radius-full);
 		border: 0;
 		background: transparent;
-		color: var(--text-secondary);
+		padding: 0;
+		color: var(--fg);
+		opacity: 0.65;
 		cursor: pointer;
-		flex-shrink: 0;
 		transition:
-			color 0.15s ease,
-			background-color 0.15s ease;
+			opacity 0.2s ease,
+			color 0.2s ease;
 	}
 
-	.theme-btn:hover {
-		color: var(--text);
-		background-color: var(--surface-muted);
+	.nav-icon:hover {
+		opacity: 1;
+		color: var(--accent-fg);
 	}
 
-	:global([data-theme='light']) .theme-btn .icon-moon,
-	:global([data-theme='dark']) .theme-btn .icon-sun {
+	:global([data-theme='light']) .nav-icon .icon-moon,
+	:global([data-theme='dark']) .nav-icon .icon-sun {
 		display: none;
-	}
-
-	@media print {
-		.floating-bar {
-			display: none !important;
-		}
 	}
 </style>
 
@@ -167,6 +195,7 @@ const tabs = [
 
 	function syncThemeLabel(theme: string) {
 		if (!themeToggleBtn) return;
+
 		const nextTheme = theme === 'dark' ? 'light' : 'dark';
 		themeToggleBtn.setAttribute('aria-label', `Switch to ${nextTheme} theme`);
 	}
@@ -182,7 +211,7 @@ const tabs = [
 		syncThemeLabel(next);
 
 		if (metaThemeColor) {
-			metaThemeColor.setAttribute('content', next === 'dark' ? '#09090b' : '#ffffff');
+			metaThemeColor.setAttribute('content', next === 'dark' ? '#050505' : '#ffffff');
 		}
 
 		try {

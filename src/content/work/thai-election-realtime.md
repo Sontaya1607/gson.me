@@ -1,5 +1,5 @@
 ---
-title: Real-Time Thai Election Reporting Platforms
+title: Thai Election Real-Time Reporting (2022 & 2023)
 company: VIVE Digital
 period: 2022 – 2023
 tech:
@@ -7,8 +7,7 @@ tech:
   - Nuxt 3
   - NestJS
   - Tailwind CSS
-  - Windi CSS
-order: 4
+order: 3
 ---
 
-Real-time result submission website and NestJS APIs for the 2022 Bangkok gubernatorial election, plus the 2023 Thai general election real-time reporting website built with Nuxt 3 and Windi CSS.
+Real-time election result submission and live reporting websites for the 2022 Bangkok gubernatorial election and 2023 Thai general election.

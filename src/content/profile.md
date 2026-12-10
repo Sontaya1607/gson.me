@@ -1,6 +1,6 @@
 ---
 name: Sontaya Rungsaard
-handle: GSON
+handle: Golf
 domain: gson.me
 role: Software Engineer
 location: Bangkok, Thailand

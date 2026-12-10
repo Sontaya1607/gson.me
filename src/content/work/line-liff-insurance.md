@@ -6,9 +6,8 @@ tech:
   - LINE LIFF
   - LINE Messaging API
   - React.js
-  - TypeScript
   - Golang
 order: 2
 ---
 
-Customer-facing LINE LIFF application enabling policyholders to log in with LINE, view insurance policies, and renew expiring coverage through the LINE Messaging API.
+Customer-facing LINE LIFF app for LINE login, policy viewing, and automated coverage renewal via the LINE Messaging API.

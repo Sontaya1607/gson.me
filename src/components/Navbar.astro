@@ -172,6 +172,7 @@ const tabs = [
 	}
 
 	const initialTheme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+
 	syncThemeLabel(initialTheme);
 
 	themeToggleBtn?.addEventListener('click', () => {
@@ -179,9 +180,11 @@ const tabs = [
 		const next = current === 'dark' ? 'light' : 'dark';
 		document.documentElement.dataset.theme = next;
 		syncThemeLabel(next);
+
 		if (metaThemeColor) {
 			metaThemeColor.setAttribute('content', next === 'dark' ? '#09090b' : '#ffffff');
 		}
+
 		try {
 			localStorage.setItem('gson-theme', next);
 		} catch (_) {

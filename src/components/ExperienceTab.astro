@@ -2,14 +2,17 @@
 import { getCollection, getEntry, render } from 'astro:content';
 
 const profileEntry = await getEntry('profile', 'profile');
+
 if (!profileEntry) {
 	throw new Error('Missing src/content/profile.md');
 }
+
 const { education } = profileEntry.data;
 
 const experienceEntries = (await getCollection('experience')).sort(
 	(a, b) => a.data.order - b.data.order
 );
+
 const renderedExperience = await Promise.all(
 	experienceEntries.map(async (entry) => ({
 		data: entry.data,

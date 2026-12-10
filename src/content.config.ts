@@ -38,6 +38,14 @@ const profile = defineCollection({
 	}),
 });
 
+const uses = defineCollection({
+	loader: glob({ pattern: 'uses.md', base: './src/content' }),
+	schema: z.object({
+		title: z.string(),
+		description: z.string(),
+	}),
+});
+
 const work = defineCollection({
 	loader: glob({ pattern: '*.md', base: './src/content/work' }),
 	schema: z.object({
@@ -60,4 +68,4 @@ const experience = defineCollection({
 	}),
 });
 
-export const collections = { profile, work, experience };
+export const collections = { profile, uses, work, experience };

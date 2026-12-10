@@ -7,75 +7,77 @@ const renderedWork = await Promise.all(
 	workEntries.map(async (entry) => ({
 		data: entry.data,
 		Content: (await render(entry)).Content,
-	}))
+	})),
 );
 ---
 
-<div class="work-grid">
+<div class="work-list">
 	{
 		renderedWork.map(({ data, Content }) => (
-			<article class="work-card">
-				<p class="work-card__meta">
-					{data.company} · {data.period}
-				</p>
-				<h2 class="work-card__title">{data.title}</h2>
-				<div class="work-card__body">
+			<article class="work-item">
+				<div class="work-item__head">
+					<h2 class="work-item__title">{data.title}</h2>
+					<span class="work-item__period">{data.period}</span>
+				</div>
+				<div class="work-item__body">
 					<Content />
 				</div>
-				<p class="work-card__tech">{data.tech.join(' · ')}</p>
+				<p class="work-item__meta">
+					{data.company} · {data.tech.join(', ')}
+				</p>
 			</article>
 		))
 	}
 </div>
 
 <style>
-	.work-grid {
-		display: grid;
-		grid-template-columns: 1fr;
-		gap: 1rem;
-	}
-
-	.work-card {
+	.work-list {
 		display: flex;
 		flex-direction: column;
-		gap: 0.45rem;
-		padding: 1.15rem 1.2rem;
-		border-radius: var(--radius-md);
-		border: 1px solid var(--border);
-		transition: border-color 0.15s ease;
+		gap: 0.35rem;
 	}
 
-	.work-card:hover {
-		border-color: var(--border-strong);
+	.work-item {
+		padding: 0.9rem 1rem;
+		margin-inline: -1rem;
+		border-radius: 8px;
+		transition: background-color 0.18s ease;
 	}
 
-	.work-card__meta {
-		font-size: 0.78rem;
-		color: var(--text-muted);
+	.work-item:hover {
+		background-color: var(--hover-bg);
 	}
 
-	.work-card__title {
+	.work-item__head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.35rem 1rem;
+	}
+
+	.work-item__title {
 		font-size: 1rem;
-		font-weight: 600;
+		font-weight: 500;
+		color: var(--fg-deeper);
 	}
 
-	.work-card__body :global(p) {
-		font-size: 0.875rem;
-		color: var(--text-secondary);
-		line-height: 1.55;
-	}
-
-	.work-card__tech {
-		margin-top: auto;
-		padding-top: 0.4rem;
+	.work-item__period {
 		font-family: var(--font-mono);
-		font-size: 0.75rem;
-		color: var(--text-muted);
+		font-size: 0.78rem;
+		color: var(--fg-muted);
 	}
 
-	@media (min-width: 680px) {
-		.work-grid {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
+	.work-item__body :global(p) {
+		margin-top: 0.3rem;
+		font-size: 0.9rem;
+		color: var(--fg);
+		line-height: 1.6;
+	}
+
+	.work-item__meta {
+		margin-top: 0.35rem;
+		font-size: 0.8rem;
+		color: var(--fg-muted);
 	}
 </style>

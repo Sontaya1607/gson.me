@@ -1,5 +1,5 @@
 ---
-import { getEntry, render } from 'astro:content';
+import { getEntry } from 'astro:content';
 
 const profileEntry = await getEntry('profile', 'profile');
 
@@ -8,119 +8,33 @@ if (!profileEntry) {
 }
 
 const profile = profileEntry.data;
-const { Content } = await render(profileEntry);
 ---
 
-<div class="about-wrap">
-	<div class="about-text">
-		<Content />
-	</div>
-
-	<dl class="contact-list">
-		<div class="contact-row">
-			<dt>Email</dt>
-			<dd class="contact-row__inline">
-				<a href={`mailto:${profile.email}`} class="contact-link">{profile.email}</a>
-				<button type="button" class="copy-btn" data-copy-email={profile.email}>Copy</button>
-			</dd>
-		</div>
-		<div class="contact-row">
-			<dt>Phone</dt>
-			<dd><a href={profile.phoneHref} class="contact-link">{profile.phone}</a></dd>
-		</div>
-		<div class="contact-row">
-			<dt>GitHub</dt>
-			<dd>
-				<a href={profile.github} target="_blank" rel="noopener noreferrer" class="contact-link">
-					{profile.githubLabel}
-				</a>
-			</dd>
-		</div>
-		<div class="contact-row">
-			<dt>Location</dt>
-			<dd>{profile.location}</dd>
-		</div>
-	</dl>
-</div>
+<p class="find-me">
+	Find me on{' '}
+	<a href={profile.github} target="_blank" rel="noopener noreferrer" class="prose-link">GitHub</a>,
+	send an email to{' '}
+	<a href={`mailto:${profile.email}`} class="prose-link">{profile.email}</a>{' '}
+	<button type="button" class="copy-btn" data-copy-email={profile.email}>(copy)</button>, or call{' '}
+	<a href={profile.phoneHref} class="prose-link">{profile.phone}</a>.
+</p>
 
 <style>
-	.about-wrap {
-		display: flex;
-		flex-direction: column;
-		gap: 1.5rem;
-	}
-
-	.about-text :global(p) {
-		font-size: 0.92rem;
-		color: var(--text-secondary);
-		max-width: 62ch;
-	}
-
-	.contact-list {
-		margin: 0;
-		display: flex;
-		flex-direction: column;
-	}
-
-	.contact-row {
-		display: grid;
-		grid-template-columns: 1fr;
-		gap: 0.2rem;
-		padding-block: 0.85rem;
-		border-bottom: 1px solid var(--border);
-	}
-
-	.contact-row:last-child {
-		border-bottom: 0;
-	}
-
-	.contact-row dt {
-		font-size: 0.84rem;
-		color: var(--text-muted);
-	}
-
-	.contact-row dd {
-		margin: 0;
-		font-size: 0.92rem;
-		color: var(--text);
-	}
-
-	.contact-row__inline {
-		display: flex;
-		align-items: center;
-		gap: 0.75rem;
-		flex-wrap: wrap;
-	}
-
-	.contact-link {
-		text-decoration: underline;
-		text-underline-offset: 3px;
-		text-decoration-color: var(--border-strong);
-	}
-
-	.contact-link:hover {
-		text-decoration-color: var(--text);
+	.find-me {
+		font-size: 0.96rem;
+		color: var(--fg);
 	}
 
 	.copy-btn {
-		border: 1px solid var(--border);
+		border: 0;
 		background: transparent;
-		border-radius: var(--radius-full);
-		padding: 0.15rem 0.6rem;
-		font-size: 0.75rem;
-		color: var(--text-secondary);
+		padding: 0;
+		font-size: 0.85rem;
+		color: var(--fg-muted);
 		cursor: pointer;
 	}
 
 	.copy-btn:hover {
-		background-color: var(--surface-muted);
-		color: var(--text);
-	}
-
-	@media (min-width: 600px) {
-		.contact-row {
-			grid-template-columns: 120px 1fr;
-			gap: 1.5rem;
-		}
+		color: var(--accent-fg);
 	}
 </style>

@@ -26,35 +26,29 @@ const { skills } = profileEntry.data;
 		margin: 0;
 		display: flex;
 		flex-direction: column;
+		gap: 0.9rem;
 	}
 
 	.stack-row {
 		display: grid;
 		grid-template-columns: 1fr;
-		gap: 0.25rem;
-		padding-block: 0.9rem;
-		border-bottom: 1px solid var(--border);
-	}
-
-	.stack-row:last-child {
-		border-bottom: 0;
+		gap: 0.15rem;
 	}
 
 	.stack-row__label {
-		font-size: 0.85rem;
-		font-weight: 500;
-		color: var(--text-muted);
+		font-size: 0.88rem;
+		color: var(--fg-muted);
 	}
 
 	.stack-row__value {
 		margin: 0;
-		font-size: 0.92rem;
-		color: var(--text);
+		font-size: 0.95rem;
+		color: var(--fg-deep);
 	}
 
-	@media (min-width: 600px) {
+	@media (min-width: 560px) {
 		.stack-row {
-			grid-template-columns: 160px 1fr;
+			grid-template-columns: 140px 1fr;
 			gap: 1.5rem;
 		}
 	}

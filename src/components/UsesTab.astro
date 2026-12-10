@@ -1,0 +1,75 @@
+---
+import { getEntry, render } from 'astro:content';
+
+const usesEntry = await getEntry('uses', 'uses');
+
+if (!usesEntry) {
+	throw new Error('Missing src/content/uses.md');
+}
+
+const { title, description } = usesEntry.data;
+const { Content } = await render(usesEntry);
+---
+
+<article class="uses-prose">
+	<header class="uses-head">
+		<h1 class="uses-title">{title}</h1>
+		<p class="uses-desc">{description}</p>
+	</header>
+
+	<div class="uses-body">
+		<Content />
+	</div>
+</article>
+
+<style>
+	.uses-prose {
+		padding-top: clamp(1.5rem, 4vw, 3rem);
+	}
+
+	.uses-head {
+		margin-bottom: 2rem;
+	}
+
+	.uses-title {
+		font-size: clamp(1.85rem, 3.5vw, 2.35rem);
+		font-weight: 700;
+		margin-bottom: 0.5rem;
+	}
+
+	.uses-desc {
+		color: var(--fg-muted);
+	}
+
+	.uses-body :global(h2) {
+		font-size: 0.82rem;
+		font-family: var(--font-mono);
+		font-weight: 500;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+		color: var(--accent-fg);
+		margin-top: 2rem;
+		margin-bottom: 0.85rem;
+	}
+
+	.uses-body :global(ul) {
+		list-style: none;
+		display: flex;
+		flex-direction: column;
+		gap: 0.45rem;
+	}
+
+	.uses-body :global(li) {
+		position: relative;
+		padding-left: 1rem;
+		font-size: 0.94rem;
+		color: var(--fg);
+	}
+
+	.uses-body :global(li::before) {
+		content: '–';
+		position: absolute;
+		left: 0;
+		color: var(--accent-fg);
+	}
+</style>

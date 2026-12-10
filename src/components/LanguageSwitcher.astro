@@ -17,17 +17,23 @@ const label = nextLang === 'th' ? 'เปลี่ยนเป็นภาษา
 
 <style>
 	.lang-switch {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		height: 1.9rem;
+		padding-inline: 0.5rem;
+		border-radius: 9999px;
 		font-family: var(--font-mono);
-		font-size: 0.78rem;
-		color: var(--fg);
-		opacity: 0.65;
+		font-size: 0.75rem;
+		font-weight: 500;
+		color: var(--fg-muted);
 		transition:
-			opacity 0.2s ease,
-			color 0.2s ease;
+			background-color 0.18s ease,
+			color 0.18s ease;
 	}
 
 	.lang-switch:hover {
-		opacity: 1;
-		color: var(--accent-fg);
+		color: var(--fg-deeper);
+		background-color: var(--hover-bg);
 	}
 </style>

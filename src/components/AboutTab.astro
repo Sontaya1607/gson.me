@@ -1,13 +1,13 @@
 ---
 import { getEntry } from 'astro:content';
-import { getLangFromUrl, type Locale, useTranslations } from '../i18n/utils';
+import { Icon } from 'astro-icon/components';
+import { getLangFromUrl, type Locale } from '../i18n/utils';
 
 interface Props {
 	lang?: Locale;
 }
 
 const lang = Astro.props.lang ?? getLangFromUrl(Astro.url);
-const t = useTranslations(lang);
 const aboutEntry = await getEntry('about', lang);
 
 if (!aboutEntry) {
@@ -15,67 +15,162 @@ if (!aboutEntry) {
 }
 
 const profile = aboutEntry.data;
+const isTh = lang === 'th';
 ---
 
-<p class="find-me">
-	{t.contact.prefix}{' '}
-	<a href={profile.github} target="_blank" rel="noopener noreferrer" class="prose-link">GitHub</a>
-	{t.contact.emailJoin}{' '}
-	<a href={`mailto:${profile.email}`} class="prose-link">{profile.email}</a>{' '}
-	<button
-		type="button"
-		class="copy-btn"
-		data-copy-email={profile.email}
-		data-copy-label={t.contact.copy}
-		data-copied-label={t.contact.copied}
-	>
-		{t.contact.copy}
-	</button>
-	{t.contact.phoneJoin}{' '}
-	<a href={profile.phoneHref} class="prose-link">{profile.phone}</a>.
-</p>
+<dl class="contact-list">
+	<div class="contact-row">
+		<dt class="contact-label">{isTh ? 'อีเมล' : 'Email'}</dt>
+		<dd class="contact-value">
+			<a href={`mailto:${profile.email}`} class="prose-link">{profile.email}</a>
+			<button
+				type="button"
+				class="icon-action copy-btn"
+				data-copy-value={profile.email}
+				aria-label={isTh ? 'คัดลอกอีเมล' : 'Copy email'}
+				title={isTh ? 'คัดลอกอีเมล' : 'Copy email'}
+			>
+				<Icon name="carbon:copy" size={15} class="icon-copy" aria-hidden="true" />
+				<Icon name="carbon:checkmark" size={15} class="icon-check" aria-hidden="true" />
+			</button>
+		</dd>
+	</div>
+
+	<div class="contact-row">
+		<dt class="contact-label">{isTh ? 'โทรศัพท์' : 'Phone'}</dt>
+		<dd class="contact-value">
+			<a href={profile.phoneHref} class="prose-link">{profile.phone}</a>
+			<button
+				type="button"
+				class="icon-action copy-btn"
+				data-copy-value={profile.phone}
+				aria-label={isTh ? 'คัดลอกเบอร์โทร' : 'Copy phone'}
+				title={isTh ? 'คัดลอกเบอร์โทร' : 'Copy phone'}
+			>
+				<Icon name="carbon:copy" size={15} class="icon-copy" aria-hidden="true" />
+				<Icon name="carbon:checkmark" size={15} class="icon-check" aria-hidden="true" />
+			</button>
+		</dd>
+	</div>
+
+	<div class="contact-row">
+		<dt class="contact-label">{isTh ? 'โซเชียล' : 'Social'}</dt>
+		<dd class="contact-value contact-links">
+			<a href={profile.github} target="_blank" rel="noopener noreferrer" class="prose-link">
+				GitHub
+			</a>
+			<span class="sep" aria-hidden="true">·</span>
+			<a href={profile.linkedin} target="_blank" rel="noopener noreferrer" class="prose-link">
+				LinkedIn
+			</a>
+		</dd>
+	</div>
+</dl>
 <span class="sr-only" aria-live="polite" id="copy-status"></span>
 
 <style>
-	.find-me {
-		font-size: 0.96rem;
-		color: var(--fg);
+	.contact-list {
+		margin: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 0.9rem;
 	}
 
-	.copy-btn {
+	.contact-row {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 0.2rem;
+		align-items: center;
+	}
+
+	.contact-label {
+		font-size: 0.88rem;
+		color: var(--fg-muted);
+	}
+
+	.contact-value {
+		margin: 0;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.45rem;
+		font-size: 0.94rem;
+		color: var(--fg-deep);
+	}
+
+	.contact-links {
+		gap: 0.55rem;
+	}
+
+	.sep {
+		color: var(--fg-muted);
+	}
+
+	.action-group {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.15rem;
+	}
+
+	.icon-action {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		padding: 0.24rem;
 		border: 0;
+		border-radius: 6px;
 		background: transparent;
-		padding: 0;
-		font-size: 0.85rem;
 		color: var(--fg-muted);
 		cursor: pointer;
+		transition:
+			color 0.16s ease,
+			background-color 0.16s ease;
 	}
 
-	.copy-btn:hover {
-		color: var(--accent-fg);
+	.icon-action:hover {
+		color: var(--link-hover);
+		background-color: var(--hover-bg);
+	}
+
+	.copy-btn .icon-check,
+	.copy-btn.is-copied .icon-copy {
+		display: none;
+	}
+
+	.copy-btn.is-copied {
+		color: var(--success);
+	}
+
+	.copy-btn.is-copied .icon-check {
+		display: block;
+	}
+
+	@media (min-width: 560px) {
+		.contact-row {
+			grid-template-columns: 140px 1fr;
+			gap: 1.5rem;
+		}
 	}
 </style>
 
 <script>
-	const copyButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-copy-email]'));
+	const copyButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-copy-value]'));
 	const copyStatus = document.getElementById('copy-status');
 
 	for (const btn of copyButtons) {
 		btn.addEventListener('click', async () => {
-			const email = btn.dataset.copyEmail;
+			const value = btn.dataset.copyValue;
 
-			if (!email || !navigator.clipboard) return;
+			if (!value || !navigator.clipboard) return;
 
 			try {
-				await navigator.clipboard.writeText(email);
-				const original = btn.dataset.copyLabel ?? '(copy)';
-				const copied = btn.dataset.copiedLabel ?? '(copied)';
-				btn.textContent = copied;
+				await navigator.clipboard.writeText(value);
+				btn.classList.add('is-copied');
 
-				if (copyStatus) copyStatus.textContent = email;
+				if (copyStatus) copyStatus.textContent = value;
 
 				window.setTimeout(() => {
-					btn.textContent = original;
+					btn.classList.remove('is-copied');
 
 					if (copyStatus) copyStatus.textContent = '';
 				}, 1800);

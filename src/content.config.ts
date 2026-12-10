@@ -15,6 +15,7 @@ const about = defineCollection({
 		phoneHref: z.string(),
 		github: z.string().url(),
 		githubLabel: z.string(),
+		linkedin: z.string().url(),
 		summary: z.string(),
 		education: z.object({
 			institution: z.string(),

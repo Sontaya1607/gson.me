@@ -1,0 +1,111 @@
+---
+import { education, experiences } from '../data/portfolio';
+---
+
+<div class="exp-list">
+	{
+		experiences.map((exp) => (
+			<article class="exp-item">
+				<div class="exp-head">
+					<div>
+						<h2 class="exp-role">{exp.role}</h2>
+						<p class="exp-company">
+							{exp.company} · {exp.location}
+						</p>
+					</div>
+					<span class="exp-period">{exp.period}</span>
+				</div>
+
+				<ul class="exp-bullets">
+					{exp.highlights.map((bullet) => (
+						<li>{bullet}</li>
+					))}
+				</ul>
+			</article>
+		))
+	}
+
+	<div class="edu-row">
+		<div>
+			<h2 class="exp-role">{education.institution}</h2>
+			<p class="exp-company">
+				{education.degree} · GPA {education.gpa}
+			</p>
+		</div>
+		<span class="exp-period">{education.period}</span>
+	</div>
+</div>
+
+<style>
+	.exp-list {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.exp-item,
+	.edu-row {
+		padding-block: 1.35rem;
+		border-bottom: 1px solid var(--border);
+	}
+
+	.exp-item:first-child {
+		padding-top: 0.25rem;
+	}
+
+	.edu-row {
+		border-bottom: 0;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.5rem;
+	}
+
+	.exp-head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.4rem 1rem;
+		margin-bottom: 0.85rem;
+	}
+
+	.exp-role {
+		font-size: 1rem;
+		font-weight: 600;
+	}
+
+	.exp-company {
+		font-size: 0.85rem;
+		color: var(--text-muted);
+		margin-top: 0.15rem;
+	}
+
+	.exp-period {
+		font-family: var(--font-mono);
+		font-size: 0.78rem;
+		color: var(--text-muted);
+	}
+
+	.exp-bullets {
+		list-style: none;
+		display: flex;
+		flex-direction: column;
+		gap: 0.45rem;
+	}
+
+	.exp-bullets li {
+		position: relative;
+		padding-left: 0.95rem;
+		font-size: 0.875rem;
+		color: var(--text-secondary);
+		line-height: 1.55;
+	}
+
+	.exp-bullets li::before {
+		content: '–';
+		position: absolute;
+		left: 0;
+		color: var(--text-muted);
+	}
+</style>

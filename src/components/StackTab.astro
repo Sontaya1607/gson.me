@@ -1,0 +1,53 @@
+---
+import { skillCategories } from '../data/portfolio';
+---
+
+<dl class="stack-list">
+	{
+		skillCategories.map((category) => (
+			<div class="stack-row">
+				<dt class="stack-row__label">{category.title}</dt>
+				<dd class="stack-row__value">{category.items.join(', ')}</dd>
+			</div>
+		))
+	}
+</dl>
+
+<style>
+	.stack-list {
+		margin: 0;
+		display: flex;
+		flex-direction: column;
+	}
+
+	.stack-row {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 0.25rem;
+		padding-block: 0.9rem;
+		border-bottom: 1px solid var(--border);
+	}
+
+	.stack-row:last-child {
+		border-bottom: 0;
+	}
+
+	.stack-row__label {
+		font-size: 0.85rem;
+		font-weight: 500;
+		color: var(--text-muted);
+	}
+
+	.stack-row__value {
+		margin: 0;
+		font-size: 0.92rem;
+		color: var(--text);
+	}
+
+	@media (min-width: 600px) {
+		.stack-row {
+			grid-template-columns: 160px 1fr;
+			gap: 1.5rem;
+		}
+	}
+</style>

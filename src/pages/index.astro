@@ -1,22 +1,205 @@
 ---
-import Contact from '../components/Contact.astro';
-import Experience from '../components/Experience.astro';
+import AboutTab from '../components/AboutTab.astro';
+import ExperienceTab from '../components/ExperienceTab.astro';
 import Footer from '../components/Footer.astro';
-import Hero from '../components/Hero.astro';
 import Navbar from '../components/Navbar.astro';
-import Projects from '../components/Projects.astro';
-import TechStack from '../components/TechStack.astro';
+import PortfolioTab from '../components/PortfolioTab.astro';
+import ProfileHeader from '../components/ProfileHeader.astro';
+import StackTab from '../components/StackTab.astro';
 import Layout from '../layouts/Layout.astro';
+
+const tabs = [
+	{ id: 'work', label: 'Work' },
+	{ id: 'experience', label: 'Experience' },
+	{ id: 'stack', label: 'Stack' },
+	{ id: 'about', label: 'About' },
+] as const;
 ---
 
 <Layout>
 	<Navbar />
-	<main id="main-content">
-		<Hero />
-		<Projects />
-		<Experience />
-		<TechStack />
-		<Contact />
+
+	<main id="main-content" class="page-wrap">
+		<ProfileHeader />
+
+		<div class="tab-bar" role="tablist" aria-label="Profile sections">
+			{
+				tabs.map((tab, idx) => (
+					<button
+						type="button"
+						role="tab"
+						id={`tab-${tab.id}`}
+						aria-controls={`panel-${tab.id}`}
+						aria-selected={idx === 0 ? 'true' : 'false'}
+						class={`tab-btn ${idx === 0 ? 'is-active' : ''}`}
+						data-tab-btn={tab.id}
+					>
+						{tab.label}
+					</button>
+				))
+			}
+		</div>
+
+		<div class="tab-panels">
+			<section
+				id="panel-work"
+				role="tabpanel"
+				aria-labelledby="tab-work"
+				class="tab-panel"
+				data-tab-panel="work"
+			>
+				<PortfolioTab />
+			</section>
+
+			<section
+				id="panel-experience"
+				role="tabpanel"
+				aria-labelledby="tab-experience"
+				class="tab-panel"
+				data-tab-panel="experience"
+				hidden
+			>
+				<ExperienceTab />
+			</section>
+
+			<section
+				id="panel-stack"
+				role="tabpanel"
+				aria-labelledby="tab-stack"
+				class="tab-panel"
+				data-tab-panel="stack"
+				hidden
+			>
+				<StackTab />
+			</section>
+
+			<section
+				id="panel-about"
+				role="tabpanel"
+				aria-labelledby="tab-about"
+				class="tab-panel"
+				data-tab-panel="about"
+				hidden
+			>
+				<AboutTab />
+			</section>
+		</div>
+
+		<span class="sr-only" aria-live="polite" id="copy-status"></span>
 	</main>
+
 	<Footer />
 </Layout>
+
+<style>
+	.tab-bar {
+		display: flex;
+		gap: 1.5rem;
+		margin-top: 2.25rem;
+		border-bottom: 1px solid var(--border);
+		overflow-x: auto;
+		scrollbar-width: none;
+	}
+
+	.tab-bar::-webkit-scrollbar {
+		display: none;
+	}
+
+	.tab-btn {
+		position: relative;
+		border: 0;
+		background: transparent;
+		padding: 0.65rem 0;
+		font-size: 0.9rem;
+		font-weight: 500;
+		color: var(--text-muted);
+		cursor: pointer;
+		white-space: nowrap;
+		transition: color 0.15s ease;
+	}
+
+	.tab-btn:hover {
+		color: var(--text);
+	}
+
+	.tab-btn.is-active {
+		color: var(--text);
+		font-weight: 600;
+	}
+
+	.tab-btn.is-active::after {
+		content: '';
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: -1px;
+		height: 2px;
+		background-color: var(--ink);
+	}
+
+	.tab-panels {
+		padding-top: 1.5rem;
+	}
+
+	.tab-panel[hidden] {
+		display: none;
+	}
+</style>
+
+<script>
+	const validTabs = new Set(['work', 'experience', 'stack', 'about']);
+	const tabButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-tab-btn]'));
+	const tabPanels = Array.from(document.querySelectorAll<HTMLElement>('[data-tab-panel]'));
+
+	function activateTab(tabId: string, updateHash = true) {
+		const target = validTabs.has(tabId) ? tabId : 'work';
+
+		for (const btn of tabButtons) {
+			const active = btn.dataset.tabBtn === target;
+			btn.classList.toggle('is-active', active);
+			btn.setAttribute('aria-selected', String(active));
+		}
+
+		for (const panel of tabPanels) {
+			panel.hidden = panel.dataset.tabPanel !== target;
+		}
+
+		if (updateHash) {
+			const nextHash = target === 'work' ? '' : `#${target}`;
+			history.replaceState(null, '', `${window.location.pathname}${nextHash}`);
+		}
+	}
+
+	for (const btn of tabButtons) {
+		btn.addEventListener('click', () => {
+			if (btn.dataset.tabBtn) activateTab(btn.dataset.tabBtn);
+		});
+	}
+
+	const initialHash = window.location.hash.replace('#', '');
+	if (validTabs.has(initialHash)) {
+		activateTab(initialHash, false);
+	}
+
+	const copyButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-copy-email]'));
+	const copyStatus = document.getElementById('copy-status');
+
+	for (const btn of copyButtons) {
+		btn.addEventListener('click', async () => {
+			const email = btn.dataset.copyEmail;
+			if (!email || !navigator.clipboard) return;
+			try {
+				await navigator.clipboard.writeText(email);
+				const original = btn.textContent ?? 'Copy';
+				btn.textContent = 'Copied';
+				if (copyStatus) copyStatus.textContent = `Copied ${email}`;
+				window.setTimeout(() => {
+					btn.textContent = original;
+					if (copyStatus) copyStatus.textContent = '';
+				}, 1800);
+			} catch (_) {
+				// Ignore clipboard errors.
+			}
+		});
+	}
+</script>

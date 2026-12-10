@@ -25,7 +25,7 @@ const canonicalURL = Astro.site
 		<title>{title}</title>
 		<meta name="description" content={description} />
 		<meta name="generator" content={Astro.generator} />
-		<meta name="theme-color" content="#0a0c0d" />
+		<meta name="theme-color" content="#fafafa" />
 		<link rel="canonical" href={canonicalURL} />
 
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -44,23 +44,21 @@ const canonicalURL = Astro.site
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
 			rel="stylesheet"
-			href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+			href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
 		/>
 
 		<script is:inline>
 			(function () {
 				try {
 					var stored = localStorage.getItem('gson-theme');
-					var theme = stored === 'light' || stored === 'dark' ? stored : 'dark';
+					var theme = stored === 'light' || stored === 'dark' ? stored : 'light';
 					document.documentElement.dataset.theme = theme;
-					document.documentElement.classList.add('js-ready');
 					var meta = document.querySelector('meta[name="theme-color"]');
 					if (meta) {
-						meta.setAttribute('content', theme === 'light' ? '#f6f7f4' : '#0a0c0d');
+						meta.setAttribute('content', theme === 'dark' ? '#09090b' : '#fafafa');
 					}
 				} catch (_) {
-					document.documentElement.dataset.theme = 'dark';
-					document.documentElement.classList.add('js-ready');
+					document.documentElement.dataset.theme = 'light';
 				}
 			})();
 		</script>
@@ -68,100 +66,5 @@ const canonicalURL = Astro.site
 	<body>
 		<a href="#main-content" class="skip-link">Skip to content</a>
 		<slot />
-
-		<script>
-			const revealEls = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
-
-			if ('IntersectionObserver' in window) {
-				const revealObserver = new IntersectionObserver(
-					(entries) => {
-						for (const entry of entries) {
-							if (entry.isIntersecting) {
-								entry.target.classList.add('is-visible');
-								revealObserver.unobserve(entry.target);
-							}
-						}
-					},
-					{
-						rootMargin: '0px 0px -40px 0px',
-						threshold: 0.08,
-					}
-				);
-
-				for (const el of revealEls) {
-					const rect = el.getBoundingClientRect();
-					if (rect.top < window.innerHeight * 0.95) {
-						el.classList.add('is-visible');
-					} else {
-						revealObserver.observe(el);
-					}
-				}
-			} else {
-				for (const el of revealEls) {
-					el.classList.add('is-visible');
-				}
-			}
-
-			const sectionIds = ['work', 'experience', 'stack', 'contact'];
-			const sections = sectionIds
-				.map((id) => document.getElementById(id))
-				.filter((el): el is HTMLElement => el !== null);
-			const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]'));
-
-			function setActiveSection(activeId: string | null) {
-				for (const link of navLinks) {
-					const href = link.getAttribute('href');
-					const isMatch = activeId !== null && href === `#${activeId}`;
-					link.classList.toggle('is-active', isMatch);
-					if (isMatch) {
-						link.setAttribute('aria-current', 'true');
-					} else {
-						link.removeAttribute('aria-current');
-					}
-				}
-			}
-
-			if (sections.length > 0 && 'IntersectionObserver' in window) {
-				const visibleSections = new Map<string, number>();
-				const navObserver = new IntersectionObserver(
-					(entries) => {
-						for (const entry of entries) {
-							const id = entry.target.id;
-							if (entry.isIntersecting) {
-								visibleSections.set(id, entry.intersectionRatio);
-							} else {
-								visibleSections.delete(id);
-							}
-						}
-
-						if (visibleSections.size === 0) {
-							if (window.scrollY < 240) {
-								setActiveSection(null);
-							}
-							return;
-						}
-
-						let bestId: string | null = null;
-						let bestRatio = -1;
-						for (const id of sectionIds) {
-							const ratio = visibleSections.get(id);
-							if (ratio !== undefined && ratio > bestRatio) {
-								bestRatio = ratio;
-								bestId = id;
-							}
-						}
-						setActiveSection(bestId);
-					},
-					{
-						rootMargin: '-25% 0px -55% 0px',
-						threshold: [0, 0.25, 0.5, 0.75],
-					}
-				);
-
-				for (const section of sections) {
-					navObserver.observe(section);
-				}
-			}
-		</script>
 	</body>
 </html>

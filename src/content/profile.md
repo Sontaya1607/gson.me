@@ -13,15 +13,15 @@ summary: Software Engineer with 6+ years of experience building and shipping pro
 stats:
   - value: 6+ yrs
     label: Experience
-  - value: "6"
+  - value: '6'
     label: Partners
-  - value: "2"
+  - value: '2'
     label: Elections
 education:
   institution: Burapha University
   location: Chonburi, Thailand
   degree: Bachelor of Science, Information Technology
-  gpa: "3.17"
+  gpa: '3.17'
   period: May 2015 – June 2019
 skills:
   - title: Languages

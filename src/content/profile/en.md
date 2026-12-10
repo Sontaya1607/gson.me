@@ -1,6 +1,6 @@
 ---
 name: Sontaya Rungsaard
-handle: Golf
+handle: GSON
 domain: gson.me
 role: Software Engineer
 location: Bangkok, Thailand
@@ -10,13 +10,6 @@ phoneHref: tel:+66944752184
 github: https://github.com/Sontaya1607
 githubLabel: github.com/Sontaya1607
 summary: Software Engineer with 6+ years of experience building and shipping production web applications. Experienced in full-stack development with React, Next.js, Golang, and Node.js.
-stats:
-  - value: 6+ yrs
-    label: Experience
-  - value: '6'
-    label: Partners
-  - value: '2'
-    label: Elections
 education:
   institution: Burapha University
   location: Chonburi, Thailand
@@ -57,4 +50,8 @@ skills:
       - Jest
 ---
 
-Software Engineer with 6+ years of experience building and shipping production web applications. Experienced in full-stack development with React, Next.js, Golang, and Node.js.
+Hey, I'm Sontaya Rungsaard (**GSON**), a software engineer based in Bangkok, Thailand.
+
+Software Engineer with 6+ years of experience building and shipping production web applications — working primarily with **TypeScript**, **React**, **Next.js**, **Golang**, and **Node.js**.
+
+Currently at **Muangthai Broker** building insurance products and white-label systems on **Gettgo**. Previously a Frontend Developer at **VIVE Digital**.

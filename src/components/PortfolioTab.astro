@@ -1,7 +1,12 @@
 ---
 import { getCollection, render } from 'astro:content';
+import { resolveLocale } from '../i18n/ui';
 
-const workEntries = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+const locale = resolveLocale(Astro.currentLocale);
+
+const workEntries = (
+	await getCollection('work', ({ id }) => id.startsWith(`${locale}/`))
+).sort((a, b) => a.data.order - b.data.order);
 
 const renderedWork = await Promise.all(
 	workEntries.map(async (entry) => ({
@@ -16,7 +21,7 @@ const renderedWork = await Promise.all(
 		renderedWork.map(({ data, Content }) => (
 			<article class="work-item">
 				<div class="work-item__head">
-					<h2 class="work-item__title">{data.title}</h2>
+					<h3 class="work-item__title">{data.title}</h3>
 					<span class="work-item__period">{data.period}</span>
 				</div>
 				<div class="work-item__body">

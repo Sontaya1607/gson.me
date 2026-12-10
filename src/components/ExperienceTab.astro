@@ -1,17 +1,20 @@
 ---
 import { getCollection, getEntry, render } from 'astro:content';
+import { resolveLocale, ui } from '../i18n/ui';
 
-const profileEntry = await getEntry('profile', 'profile');
+const locale = resolveLocale(Astro.currentLocale);
+const t = ui[locale];
+const profileEntry = await getEntry('profile', locale);
 
 if (!profileEntry) {
-	throw new Error('Missing src/content/profile.md');
+	throw new Error(`Missing src/content/profile/${locale}.md`);
 }
 
 const { education } = profileEntry.data;
 
-const experienceEntries = (await getCollection('experience')).sort(
-	(a, b) => a.data.order - b.data.order,
-);
+const experienceEntries = (
+	await getCollection('experience', ({ id }) => id.startsWith(`${locale}/`))
+).sort((a, b) => a.data.order - b.data.order);
 
 const renderedExperience = await Promise.all(
 	experienceEntries.map(async (entry) => ({
@@ -27,7 +30,7 @@ const renderedExperience = await Promise.all(
 			<article class="exp-item">
 				<div class="exp-head">
 					<div>
-						<h2 class="exp-role">{data.role}</h2>
+						<h3 class="exp-role">{data.role}</h3>
 						<p class="exp-company">
 							{data.company} · {data.location}
 						</p>
@@ -46,9 +49,9 @@ const renderedExperience = await Promise.all(
 
 	<div class="edu-row">
 		<div>
-			<h2 class="exp-role">{education.institution}</h2>
+			<h3 class="exp-role">{education.institution}</h3>
 			<p class="exp-company">
-				{education.degree} · GPA {education.gpa}
+				{education.degree} · {t.gpa} {education.gpa}
 			</p>
 		</div>
 		<span class="exp-period">{education.period}</span>

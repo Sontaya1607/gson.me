@@ -1,10 +1,12 @@
 ---
 import { getEntry, render } from 'astro:content';
+import { resolveLocale } from '../i18n/ui';
 
-const usesEntry = await getEntry('uses', 'uses');
+const locale = resolveLocale(Astro.currentLocale);
+const usesEntry = await getEntry('uses', locale);
 
 if (!usesEntry) {
-	throw new Error('Missing src/content/uses.md');
+	throw new Error(`Missing src/content/uses/${locale}.md`);
 }
 
 const { title, description } = usesEntry.data;

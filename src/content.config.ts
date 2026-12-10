@@ -3,7 +3,7 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 const profile = defineCollection({
-	loader: glob({ pattern: 'profile.md', base: './src/content' }),
+	loader: glob({ pattern: '*.md', base: './src/content/profile' }),
 	schema: z.object({
 		name: z.string(),
 		handle: z.string(),
@@ -16,12 +16,6 @@ const profile = defineCollection({
 		github: z.string().url(),
 		githubLabel: z.string(),
 		summary: z.string(),
-		stats: z.array(
-			z.object({
-				value: z.string(),
-				label: z.string(),
-			}),
-		),
 		education: z.object({
 			institution: z.string(),
 			location: z.string(),
@@ -39,7 +33,7 @@ const profile = defineCollection({
 });
 
 const uses = defineCollection({
-	loader: glob({ pattern: 'uses.md', base: './src/content' }),
+	loader: glob({ pattern: '*.md', base: './src/content/uses' }),
 	schema: z.object({
 		title: z.string(),
 		description: z.string(),
@@ -47,7 +41,7 @@ const uses = defineCollection({
 });
 
 const work = defineCollection({
-	loader: glob({ pattern: '*.md', base: './src/content/work' }),
+	loader: glob({ pattern: '**/*.md', base: './src/content/work' }),
 	schema: z.object({
 		title: z.string(),
 		company: z.string(),
@@ -58,7 +52,7 @@ const work = defineCollection({
 });
 
 const experience = defineCollection({
-	loader: glob({ pattern: '*.md', base: './src/content/experience' }),
+	loader: glob({ pattern: '**/*.md', base: './src/content/experience' }),
 	schema: z.object({
 		role: z.string(),
 		company: z.string(),

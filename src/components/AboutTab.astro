@@ -1,21 +1,33 @@
 ---
 import { getEntry } from 'astro:content';
+import { resolveLocale, ui } from '../i18n/ui';
 
-const profileEntry = await getEntry('profile', 'profile');
+const locale = resolveLocale(Astro.currentLocale);
+const t = ui[locale];
+const profileEntry = await getEntry('profile', locale);
 
 if (!profileEntry) {
-	throw new Error('Missing src/content/profile.md');
+	throw new Error(`Missing src/content/profile/${locale}.md`);
 }
 
 const profile = profileEntry.data;
 ---
 
 <p class="find-me">
-	Find me on{' '}
-	<a href={profile.github} target="_blank" rel="noopener noreferrer" class="prose-link">GitHub</a>,
-	send an email to{' '}
+	{t.contact.prefix}{' '}
+	<a href={profile.github} target="_blank" rel="noopener noreferrer" class="prose-link">GitHub</a>
+	{t.contact.emailJoin}{' '}
 	<a href={`mailto:${profile.email}`} class="prose-link">{profile.email}</a>{' '}
-	<button type="button" class="copy-btn" data-copy-email={profile.email}>(copy)</button>, or call{' '}
+	<button
+		type="button"
+		class="copy-btn"
+		data-copy-email={profile.email}
+		data-copy-label={t.contact.copy}
+		data-copied-label={t.contact.copied}
+	>
+		{t.contact.copy}
+	</button>
+	{t.contact.phoneJoin}{' '}
 	<a href={profile.phoneHref} class="prose-link">{profile.phone}</a>.
 </p>
 

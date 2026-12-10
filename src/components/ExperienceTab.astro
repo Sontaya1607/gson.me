@@ -1,6 +1,7 @@
 ---
 import { getCollection, getEntry, render } from 'astro:content';
 import { getLangFromUrl, type Locale, useTranslations } from '../i18n/utils';
+import PawDivider from './PawDivider.astro';
 
 interface Props {
 	lang?: Locale;
@@ -49,7 +50,7 @@ const renderedExperience = await Promise.all(
 		))
 	}
 
-	<hr class="divider" />
+	<PawDivider />
 
 	<div class="edu-row">
 		<div>

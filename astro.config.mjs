@@ -17,8 +17,9 @@ export default defineConfig({
 	fonts: [
 		{
 			provider: fontProviders.fontsource(),
-			name: 'Google Sans',
-			cssVariable: '--font-google-sans',
+			name: 'IBM Plex Sans Thai',
+			cssVariable: '--font-ibm-plex-sans-thai',
+			weights: [400, 500, 600, 700],
 		},
 		{
 			provider: fontProviders.fontsource(),

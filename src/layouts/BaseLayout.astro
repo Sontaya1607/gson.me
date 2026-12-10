@@ -47,8 +47,8 @@ const thURL = new URL(getLocalizedPath(Astro.url.pathname, 'th'), siteBase).toSt
 		<link rel="alternate" hreflang="th" href={thURL} />
 		<link rel="alternate" hreflang="x-default" href={enURL} />
 
-		<link rel="icon" type="image/jpeg" href="/logo.jpg" />
-		<link rel="apple-touch-icon" href="/logo.jpg" />
+		<link id="favicon" rel="icon" type="image/jpeg" href="/logo-light.jpg" />
+		<link rel="apple-touch-icon" href="/logo-light.jpg" />
 
 		<meta property="og:type" content="website" />
 		<meta property="og:title" content={title} />
@@ -73,6 +73,12 @@ const thURL = new URL(getLocalizedPath(Astro.url.pathname, 'th'), siteBase).toSt
 
 					if (meta) {
 						meta.setAttribute('content', theme === 'dark' ? '#1d2029' : '#fff8f4');
+					}
+
+					var favicon = document.getElementById('favicon');
+
+					if (favicon) {
+						favicon.setAttribute('href', theme === 'dark' ? '/logo-dark.jpg' : '/logo-light.jpg');
 					}
 				} catch (_) {
 					document.documentElement.dataset.theme = 'light';

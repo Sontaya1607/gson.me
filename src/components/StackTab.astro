@@ -1,5 +1,6 @@
 ---
 import { getEntry } from 'astro:content';
+import { Icon } from 'astro-icon/components';
 import { getLangFromUrl, type Locale } from '../i18n/utils';
 
 interface Props {
@@ -14,6 +15,28 @@ if (!aboutEntry) {
 }
 
 const { skills } = aboutEntry.data;
+
+const iconNames = new Map<string, string>([
+	['TypeScript', 'catppuccin:typescript'],
+	['JavaScript', 'catppuccin:javascript'],
+	['Golang', 'catppuccin:go'],
+	['SQL', 'catppuccin:database'],
+	['React.js', 'catppuccin:javascript-react'],
+	['Next.js', 'catppuccin:next'],
+	['Vue.js', 'catppuccin:vue'],
+	['Nuxt.js', 'catppuccin:nuxt'],
+	['Tailwind CSS', 'catppuccin:tailwind'],
+	['Node.js', 'catppuccin:npm'],
+	['NestJS', 'catppuccin:nest'],
+	['PostgreSQL', 'catppuccin:database'],
+	['Docker', 'catppuccin:docker'],
+	['Git', 'catppuccin:git'],
+	['GitLab CI/CD', 'catppuccin:gitlab'],
+	['GCP', 'catppuccin:gcp'],
+	['Cypress', 'catppuccin:cypress'],
+	['Playwright', 'catppuccin:playwright'],
+	['Jest', 'catppuccin:jest'],
+]);
 ---
 
 <dl class="stack-list">
@@ -21,7 +44,18 @@ const { skills } = aboutEntry.data;
 		skills.map((category) => (
 			<div class="stack-row">
 				<dt class="stack-row__label">{category.title}</dt>
-				<dd class="stack-row__value">{category.items.join(', ')}</dd>
+				<dd class="stack-row__items">
+					{category.items.map((item) => {
+						const iconName = iconNames.get(item);
+
+						return (
+							<span class="stack-item">
+								{iconName && <Icon name={iconName} size={16} class="stack-icon" aria-hidden="true" />}
+								<span>{item}</span>
+							</span>
+						);
+					})}
+				</dd>
 			</div>
 		))
 	}
@@ -32,13 +66,14 @@ const { skills } = aboutEntry.data;
 		margin: 0;
 		display: flex;
 		flex-direction: column;
-		gap: 0.9rem;
+		gap: 1rem;
 	}
 
 	.stack-row {
 		display: grid;
 		grid-template-columns: 1fr;
-		gap: 0.15rem;
+		gap: 0.35rem;
+		align-items: baseline;
 	}
 
 	.stack-row__label {
@@ -46,10 +81,23 @@ const { skills } = aboutEntry.data;
 		color: var(--fg-muted);
 	}
 
-	.stack-row__value {
+	.stack-row__items {
 		margin: 0;
-		font-size: 0.95rem;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.45rem 1.1rem;
+	}
+
+	.stack-item {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.42rem;
+		font-size: 0.94rem;
 		color: var(--fg-deep);
+	}
+
+	.stack-icon {
+		flex-shrink: 0;
 	}
 
 	@media (min-width: 560px) {

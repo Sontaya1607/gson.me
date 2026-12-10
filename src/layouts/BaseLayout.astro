@@ -41,7 +41,7 @@ const thURL = new URL(getLocalizedPath(Astro.url.pathname, 'th'), siteBase).toSt
 		<title>{title}</title>
 		<meta name="description" content={description} />
 		<meta name="generator" content={Astro.generator} />
-		<meta name="theme-color" content="#ffffff" />
+		<meta name="theme-color" content="#faf8f5" />
 		<link rel="canonical" href={canonicalURL} />
 		<link rel="alternate" hreflang="en" href={enURL} />
 		<link rel="alternate" hreflang="th" href={thURL} />
@@ -71,7 +71,7 @@ const thURL = new URL(getLocalizedPath(Astro.url.pathname, 'th'), siteBase).toSt
 					var meta = document.querySelector('meta[name="theme-color"]');
 
 					if (meta) {
-						meta.setAttribute('content', theme === 'dark' ? '#050505' : '#ffffff');
+						meta.setAttribute('content', theme === 'dark' ? '#14110f' : '#faf8f5');
 					}
 				} catch (_) {
 					document.documentElement.dataset.theme = 'light';

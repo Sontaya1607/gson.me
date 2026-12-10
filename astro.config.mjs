@@ -1,9 +1,11 @@
 // @ts-check
+import icon from 'astro-icon';
 import { defineConfig, fontProviders } from 'astro/config';
 
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://gson.me',
+	integrations: [icon()],
 	i18n: {
 		locales: ['en', 'th'],
 		defaultLocale: 'en',

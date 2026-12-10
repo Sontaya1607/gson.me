@@ -9,7 +9,13 @@ export const ui = {
 		skip: 'Skip to content',
 		nav: {
 			about: 'About',
+			blog: 'Blog',
 			uses: 'Uses',
+		},
+		blog: {
+			title: 'Blog',
+			description: 'Notes and articles on software engineering.',
+			empty: 'Coming soon.',
 		},
 		sections: {
 			experience: 'Experience',
@@ -30,7 +36,13 @@ export const ui = {
 		skip: 'ข้ามไปยังเนื้อหา',
 		nav: {
 			about: 'เกี่ยวกับ',
+			blog: 'บทความ',
 			uses: 'เครื่องมือที่ใช้',
+		},
+		blog: {
+			title: 'บทความ',
+			description: 'บันทึกและบทความเกี่ยวกับการพัฒนาซอฟต์แวร์',
+			empty: 'กำลังอัปเดตเร็ว ๆ นี้',
 		},
 		sections: {
 			experience: 'ประสบการณ์ทำงาน',

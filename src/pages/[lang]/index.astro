@@ -1,6 +1,7 @@
 ---
 import AboutTab from '../../components/AboutTab.astro';
 import ExperienceTab from '../../components/ExperienceTab.astro';
+import PawDivider from '../../components/PawDivider.astro';
 import PortfolioTab from '../../components/PortfolioTab.astro';
 import ProfileHeader from '../../components/ProfileHeader.astro';
 import SectionMinimap, { type MinimapSection } from '../../components/SectionMinimap.astro';
@@ -31,28 +32,28 @@ const minimapSections: MinimapSection[] = [
 		<ProfileHeader lang={lang} />
 	</div>
 
-	<hr class="divider" />
+	<PawDivider />
 
 	<section id="experience" class="scroll-target">
 		<h2 class="section-heading">{t.sections.experience}</h2>
 		<ExperienceTab lang={lang} />
 	</section>
 
-	<hr class="divider" />
+	<PawDivider />
 
 	<section id="projects" class="scroll-target">
 		<h2 class="section-heading">{t.sections.projects}</h2>
 		<PortfolioTab lang={lang} />
 	</section>
 
-	<hr class="divider" />
+	<PawDivider />
 
 	<section id="technologies" class="scroll-target">
 		<h2 class="section-heading">{t.sections.technologies}</h2>
 		<StackTab lang={lang} />
 	</section>
 
-	<hr class="divider" />
+	<PawDivider />
 
 	<section id="contact" class="scroll-target">
 		<h2 class="section-heading">{t.sections.contact}</h2>

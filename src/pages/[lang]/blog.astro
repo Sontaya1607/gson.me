@@ -1,0 +1,43 @@
+---
+import { getLangFromUrl, locales, useTranslations } from '../../i18n/utils';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export function getStaticPaths() {
+	return locales.map((lang) => ({ params: { lang } }));
+}
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<BaseLayout lang={lang} title={`${t.blog.title} — GSON`} description={t.blog.description}>
+	<article class="blog-prose">
+		<header class="blog-head">
+			<h1 class="blog-title">{t.blog.title}</h1>
+			<p class="blog-desc">{t.blog.description}</p>
+		</header>
+
+		<p class="blog-empty"><em>{t.blog.empty}</em></p>
+	</article>
+</BaseLayout>
+
+<style>
+	.blog-prose {
+		padding-top: clamp(1.5rem, 4vw, 3rem);
+	}
+
+	.blog-head {
+		margin-bottom: 2rem;
+	}
+
+	.blog-title {
+		font-size: clamp(1.85rem, 3.5vw, 2.35rem);
+		font-weight: 700;
+		margin-bottom: 0.5rem;
+	}
+
+	.blog-desc,
+	.blog-empty {
+		color: var(--fg-muted);
+	}
+</style>
